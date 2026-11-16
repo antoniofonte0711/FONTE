@@ -83,12 +83,35 @@
             <a href="prenota.html?settore=digital" class="btn btn--light btn--solid">Richiedi la prima call
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a href="#swimline" class="btn btn--light">Vedi il caso SwimLine</a>
+            <a href="#casi" class="btn btn--light">Vedi i lavori</a>
           </div>
         </div>
       </div>
-      <div class="hero-stage__phone" data-reveal="2">
-        <div class="phone" style="width:100%" data-parallax="0.1"><img src="images/swimline-app.jpg" alt="SwimLine, la web app per squadre di nuoto, su smartphone" width="375" height="812"></div>
+      <!-- Un sito e un'app di esempio (marchio inventato): rappresentano il settore, non un singolo progetto -->
+      <div class="mock" data-reveal="2" aria-hidden="true">
+        <div class="mock__browser">
+          <div class="mock__bar"><i></i><i></i><i></i><span>villaaurora.it</span></div>
+          <div class="mock__page">
+            <img src="https://images.unsplash.com/photo-1775144657351-1708d0ea060d?w=1100&q=75" alt="">
+            <div class="mock__nav"><b>AURORA</b><span>Camere</span><span>Ristorante</span><em>Prenota</em></div>
+            <div class="mock__hero">
+              <span class="mock__kicker">Lago di Como</span>
+              <p class="mock__title">Dove il tempo<br><em>rallenta.</em></p>
+              <span class="mock__btn">Scopri le camere</span>
+            </div>
+          </div>
+        </div>
+        <div class="mock__phone">
+          <div class="mock__photo"><span class="mock__time">9:41</span><img src="https://images.unsplash.com/photo-1662716260448-33640ce5b685?w=500&q=75" alt=""></div>
+          <div class="mock__app">
+            <span class="mock__kicker">Esperienze</span>
+            <p class="mock__title">Tramonto<br><em>in motoscafo</em></p>
+            <span class="mock__meta">2 ore · fino a 6 persone</span>
+            <div class="mock__chips"><span>Sab 18:30</span><span>Dom 18:00</span></div>
+            <span class="mock__btn">Prenota · 180 €</span>
+          </div>
+        </div>
+        <div class="mock__toast"><i>✓</i><div><b>Nuova prenotazione</b><span>Sabato, 2 ospiti</span></div></div>
       </div>
     </div>
   </section>
@@ -96,8 +119,8 @@
   <!-- TICKER -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker__track">
-      <span>Siti vetrina</span><span>Web app</span><span>SwimLine</span><span>Automazioni AI</span>
-      <span>Siti vetrina</span><span>Web app</span><span>SwimLine</span><span>Automazioni AI</span>
+      <span>Siti vetrina</span><span>Web app</span><span>Design</span><span>Automazioni AI</span>
+      <span>Siti vetrina</span><span>Web app</span><span>Design</span><span>Automazioni AI</span>
     </div>
   </div>
 
@@ -132,34 +155,65 @@
     </div>
   </section>
 
-  <!-- CASO STUDIO -->
-  <section class="sec sec--photo night" id="swimline" aria-labelledby="swimline-title">
+  <!-- CASI STUDIO -->
+  <!-- Per aggiungere un caso: copia l'<article class="case-card">, cambia numero, testi, link e schermata. -->
+  <section class="sec sec--photo night" id="casi" aria-labelledby="casi-title">
     <div class="sec__bg" data-parallax="0.12" aria-hidden="true"><img src="https://images.unsplash.com/photo-1610366398516-46da9dec5931?w=1800&q=70" alt="" loading="lazy"></div>
     <div class="wrap">
-      <div class="case" style="align-items:start">
+      <div class="sec__head">
         <div>
-          <span class="label">Caso studio</span>
-          <h2 class="h2" id="swimline-title" style="margin:24px 0 28px" data-reveal>SwimLine,<br><em>la squadra in tasca.</em></h2>
-          <span class="status">Online</span>
-          <p class="lead" data-reveal="2">Le squadre di nuoto gestiscono allenamenti, tempi e presenze tra fogli di carta, chat e file Excel. SwimLine mette tutto in un'unica app, con una vista diversa per ogni persona della squadra.</p>
-          <dl class="case__meta">
-            <div><dt>Ruolo</dt><dd>Progetto e sviluppo</dd></div>
-            <div><dt>Tipo</dt><dd>Web app installabile</dd></div>
-            <div><dt>Tecnologia</dt><dd>React, Supabase, Vercel</dd></div>
-          </dl>
-          <a href="https://swim-line4.vercel.app" target="_blank" rel="noopener" class="btn btn--solid">Apri SwimLine
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </a>
-          <p class="body" style="margin-top:28px" data-reveal>Vuoi un'app così per la tua squadra, il tuo studio o la tua attività? <a href="prenota.html?settore=digital" style="text-decoration:underline;text-underline-offset:4px">Prenota una call</a>.</p>
+          <span class="label">Casi studio</span>
+          <h2 class="h2" id="casi-title" data-reveal>Non promesse:<br><em>app da aprire.</em></h2>
         </div>
-      <ul class="features" style="grid-template-columns:minmax(0,1fr)">
-        <li data-reveal><i>01</i><div><b>Un'app, cinque ruoli</b><span>Coach, atleta, genitore, ospite e amministratore vedono solo quello che serve a loro.</span></div></li>
-        <li data-reveal="2"><i>02</i><div><b>Piani di allenamento</b><span>Il coach pubblica la seduta del giorno, la difficoltà la calcola l'app.</span></div></li>
-        <li data-reveal><i>03</i><div><b>Tempi con parziali</b><span>Gli atleti segnano i loro tempi vasca per vasca e vedono subito i progressi.</span></div></li>
-        <li data-reveal="2"><i>04</i><div><b>Funziona anche offline</b><span>A bordo vasca il segnale manca spesso: i dati partono appena torna la rete.</span></div></li>
-        <li data-reveal><i>05</i><div><b>Gare, record e presenze</b><span>Tutta la storia della squadra in un posto solo, sempre aggiornata.</span></div></li>
-        <li data-reveal="2"><i>06</i><div><b>Punti e premi</b><span>Un sistema a livelli che premia la costanza e tiene alta la motivazione.</span></div></li>
-      </ul>
+        <p class="body" data-reveal="2">I miei lavori sono online e usati ogni giorno. Aprili dal telefono e provali: è il modo più semplice per capire cosa posso costruire per te.</p>
+      </div>
+
+      <div class="cases">
+        <article class="case-card" id="swimline" aria-labelledby="swimline-title" data-reveal>
+          <div class="tour" data-tour>
+            <a href="https://swim-line4.vercel.app" target="_blank" rel="noopener" class="case__stage case__stage--link" aria-label="Apri SwimLine in una nuova scheda">
+              <!-- Schermate vere dell'app (dati demo), in images/swimline/ a 780x1560: per cambiarle basta sostituire i file -->
+              <div class="phone">
+                <img class="tour__screen is-on" src="images/swimline/oggi.webp" alt="SwimLine, schermata Oggi: l'allenamento del giorno con chilometri e difficoltà" width="780" height="1560" id="sl-oggi" role="tabpanel">
+                <img class="tour__screen" src="images/swimline/tempi.webp" alt="SwimLine, schermata Scrivi i tempi: l'atleta inserisce i passaggi di ogni lavoro" width="780" height="1560" loading="lazy" id="sl-tempi" role="tabpanel">
+                <img class="tour__screen" src="images/swimline/progressi.webp" alt="SwimLine, schermata I miei tempi: livello, punti e miglior tempo del periodo" width="780" height="1560" loading="lazy" id="sl-progressi" role="tabpanel">
+                <img class="tour__screen" src="images/swimline/gare.webp" alt="SwimLine, schermata Gare: la prossima gara con piscina, orario e ritrovo" width="780" height="1560" loading="lazy" id="sl-gare" role="tabpanel">
+              </div>
+            </a>
+            <div class="tour__tabs" role="tablist" aria-label="Schermate di SwimLine">
+              <button type="button" role="tab" class="tour__tab" aria-selected="true" aria-controls="sl-oggi"><b>Oggi</b><span>L'allenamento del giorno, già pronto</span><i aria-hidden="true"></i></button>
+              <button type="button" role="tab" class="tour__tab" aria-selected="false" aria-controls="sl-tempi"><b>Scrivi i tempi</b><span>Vasca per vasca, anche offline</span><i aria-hidden="true"></i></button>
+              <button type="button" role="tab" class="tour__tab" aria-selected="false" aria-controls="sl-progressi"><b>I miei tempi</b><span>Progressi, record e premi</span><i aria-hidden="true"></i></button>
+              <button type="button" role="tab" class="tour__tab" aria-selected="false" aria-controls="sl-gare"><b>Gare</b><span>Prossime gare e risultati</span><i aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <div>
+            <div class="case-card__top"><span class="case-card__num">01</span><span class="status">Online</span></div>
+            <h3 class="h2" id="swimline-title">SwimLine,<br><em>la squadra in tasca.</em></h3>
+            <p class="lead">Le squadre di nuoto gestiscono allenamenti, tempi e presenze tra fogli di carta, chat e file Excel. SwimLine mette tutto in un'unica app, con una vista diversa per ogni persona della squadra.</p>
+            <dl class="case__meta">
+              <div><dt>Ruolo</dt><dd>Progetto e sviluppo</dd></div>
+              <div><dt>Tipo</dt><dd>Web app installabile</dd></div>
+              <div><dt>Tecnologia</dt><dd>React, Supabase, Vercel</dd></div>
+            </dl>
+            <div class="case-card__cta">
+              <a href="https://swim-line4.vercel.app" target="_blank" rel="noopener" class="btn btn--gold">Apri SwimLine
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <a href="prenota.html?settore=digital" class="btn">Voglio un'app così
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+          <ul class="features case-card__features">
+            <li><i>01</i><div><b>Un'app, cinque ruoli</b><span>Coach, atleta, genitore, ospite e amministratore vedono solo quello che serve a loro.</span></div></li>
+            <li><i>02</i><div><b>Piani di allenamento</b><span>Il coach pubblica la seduta del giorno, la difficoltà la calcola l'app.</span></div></li>
+            <li><i>03</i><div><b>Tempi con parziali</b><span>Gli atleti segnano i loro tempi vasca per vasca e vedono subito i progressi.</span></div></li>
+            <li><i>04</i><div><b>Funziona anche offline</b><span>A bordo vasca il segnale manca spesso: i dati partono appena torna la rete.</span></div></li>
+            <li><i>05</i><div><b>Gare, record e presenze</b><span>Tutta la storia della squadra in un posto solo, sempre aggiornata.</span></div></li>
+            <li><i>06</i><div><b>Punti e premi</b><span>Un sistema a livelli che premia la costanza e tiene alta la motivazione.</span></div></li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>

@@ -192,9 +192,57 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .hero-full--stage { align-items:center; }
 .hero-full--stage::after { background:radial-gradient(ellipse 60% 70% at 78% 45%, rgba(201,168,76,.16), transparent 70%); }
 .hero-full--stage .display { font-size:clamp(50px, 7.2vw, 116px); }
-.hero-stage { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:clamp(40px, 6vw, 96px); align-items:center; }
+.hero-stage { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:clamp(40px, 6vw, 96px); align-items:center; }
 .hero-stage .hero__foot { grid-template-columns:minmax(0,1fr); }
 .hero-stage__phone { justify-self:center; width:min(300px, 70%); }
+
+/* Hero Digital: un sito e un'app di esempio (marchio inventato), con foto vere */
+.mock { position:relative; width:100%; max-width:600px; justify-self:end; padding:0 0 14%; font-family:var(--font-b); text-shadow:none; color:var(--night-text); }
+.mock__browser {
+  border-radius:14px; overflow:hidden; border:1px solid rgba(246,244,238,.14); background:#0f1a30;
+  box-shadow:0 60px 120px -40px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.3), inset 0 1px 0 rgba(246,244,238,.08);
+}
+.mock__bar { display:flex; align-items:center; gap:6px; height:32px; padding:0 14px; background:#16223d; border-bottom:1px solid rgba(246,244,238,.08); }
+.mock__bar i { width:8px; height:8px; border-radius:50%; background:rgba(246,244,238,.18); }
+.mock__bar span { margin:0 auto; width:46%; height:18px; border-radius:6px; background:rgba(246,244,238,.06); font-size:10px; line-height:18px; text-align:center; color:var(--night-mute); letter-spacing:.04em; }
+.mock__page { position:relative; aspect-ratio:16/10.5; overflow:hidden; }
+.mock__page > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.04); animation:slowzoom 18s var(--ease) both; }
+.mock__page::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(13,22,40,.55), rgba(13,22,40,.05) 35%, rgba(13,22,40,.15) 55%, rgba(13,22,40,.92)); }
+.mock__nav { position:absolute; z-index:1; inset:0 0 auto; display:flex; align-items:center; gap:16px; padding:14px 18px; font-size:8px; letter-spacing:.16em; text-transform:uppercase; }
+.mock__nav b { font-family:var(--font-d); font-weight:400; font-size:12px; letter-spacing:.3em; margin-right:auto; }
+.mock__nav em { font-style:normal; padding:4px 10px; border:1px solid rgba(246,244,238,.6); border-radius:999px; }
+.mock__hero { position:absolute; z-index:1; left:18px; right:18px; bottom:18px; }
+.mock__kicker { display:block; font-size:8px; letter-spacing:.24em; text-transform:uppercase; color:var(--brass); margin-bottom:6px; }
+.mock__title { font-family:var(--font-d); font-weight:300; font-size:clamp(22px, 2.8vw, 38px); line-height:1; letter-spacing:-.02em; }
+.mock__title em { font-style:italic; color:var(--brass); }
+.mock__btn { display:inline-block; margin-top:12px; padding:6px 14px; border-radius:999px; background:var(--brass); color:var(--night); font-size:9px; font-weight:500; letter-spacing:.08em; }
+.mock__phone {
+  position:absolute; right:-5%; bottom:0; width:32%; aspect-ratio:375/812; border-radius:24px; overflow:hidden;
+  border:5px solid #1c2a50; background:#0d1628; display:flex; flex-direction:column;
+  box-shadow:0 40px 80px -24px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.06);
+}
+.mock__photo { position:relative; height:46%; flex:none; }
+.mock__photo img { width:100%; height:100%; object-fit:cover; }
+.mock__photo::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(13,22,40,.4), transparent 30%, transparent 60%, #0d1628); }
+.mock__time { position:absolute; z-index:1; top:8px; left:12px; font-size:8px; font-weight:500; }
+.mock__app { padding:6px 12px 12px; display:flex; flex-direction:column; gap:6px; flex:1; }
+.mock__app .mock__kicker { margin:0; font-size:7px; }
+.mock__app .mock__title { font-size:clamp(13px, 1.25vw, 17px); line-height:1.1; }
+.mock__meta { font-size:8px; color:var(--night-mute); }
+.mock__chips { display:flex; gap:4px; flex-wrap:wrap; }
+.mock__chips span { font-size:7px; padding:3px 7px; border-radius:999px; border:1px solid rgba(246,244,238,.2); }
+.mock__chips span:first-child { border-color:var(--brass); color:var(--brass); }
+.mock__app .mock__btn { margin-top:auto; text-align:center; padding:7px 0; font-size:8px; }
+.mock__toast {
+  position:absolute; left:-6%; bottom:4%; display:flex; align-items:center; gap:10px; padding:10px 14px 10px 10px;
+  border-radius:14px; background:rgba(22,34,61,.92); border:1px solid rgba(201,168,76,.35);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:0 24px 50px -16px rgba(0,0,0,.8);
+  animation:toast 5s var(--ease) 1.4s both;
+}
+.mock__toast i { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--brass); color:var(--night); font-style:normal; font-size:13px; flex:none; }
+.mock__toast b { display:block; font-weight:500; font-size:11px; }
+.mock__toast span { font-size:10px; color:var(--night-mute); }
+@keyframes toast { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
 
 /* ---------- Ticker ---------- */
 .ticker { overflow:hidden; padding:clamp(28px, 4vw, 48px) 0; border-bottom:1px solid var(--line); white-space:nowrap; }
@@ -281,17 +329,88 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .case__stage::before, .case__stage::after { content:''; position:absolute; border:1px solid var(--night-line); border-radius:50%; }
 .case__stage::before { inset:10%; }
 .case__stage::after { inset:24%; }
+/* Telefono: dentro c'e un'immagine (o un <video>) che lo riempie dall'alto.
+   Le schermate di SwimLine sono 780x1560 (1:2): per cambiarle basta sostituire i file. */
 .phone {
-  position:relative; z-index:1; width:46%; aspect-ratio:390/844; border-radius:32px; overflow:hidden;
-  border:7px solid #1c2a50; box-shadow:0 50px 100px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.06);
+  position:relative; z-index:1; width:46%; aspect-ratio:1/2; border-radius:32px; overflow:hidden;
+  border:7px solid #1c2a50; background:#0a1222;
+  box-shadow:0 50px 100px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.06);
 }
-.phone img { width:100%; height:100%; object-fit:cover; object-position:top; }
+.phone img, .phone video { display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
+/* nel riquadro quadrato il telefono e alto l'82%: mai tagliato, a qualunque larghezza */
+.case__stage .phone { width:41%; border-radius:clamp(18px, 3vw, 32px); border-width:clamp(4px, .6vw, 7px); }
 .case__meta { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:24px; margin:40px 0; padding:28px 0; border-top:1px solid var(--night-line); border-bottom:1px solid var(--night-line); }
 .case__meta dt { font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--night-mute); margin-bottom:8px; }
 .case__meta dd { font-size:14px; }
 .status { display:inline-flex; align-items:center; gap:10px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--brass-lt); margin-bottom:24px; }
 .status::before { content:''; width:7px; height:7px; border-radius:50%; background:currentColor; animation:pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 0%,100% { box-shadow:0 0 0 0 rgba(201,168,76,.45); } 50% { box-shadow:0 0 0 7px rgba(201,168,76,0); } }
+
+/* Home: tre schermate a ventaglio */
+.case__stage--trio > .phone { grid-area:1 / 1; }
+.case__stage--trio .phone--l, .case__stage--trio .phone--r { width:31%; z-index:0; filter:brightness(.72) saturate(.9); transition:transform .8s var(--ease), filter .6s; }
+.case__stage--trio .phone--l { transform:translateX(-72%) rotate(-8deg); }
+.case__stage--trio .phone--r { transform:translateX(72%) rotate(8deg); }
+@media (hover:hover) and (min-width:861px) {
+  .case__stage--trio:hover .phone--l { transform:translateX(-82%) rotate(-11deg); filter:brightness(.85); }
+  .case__stage--trio:hover .phone--r { transform:translateX(82%) rotate(11deg); filter:brightness(.85); }
+}
+
+/* Digital: tour dell'app, le schermate si alternano da sole o al click */
+.tour { display:grid; gap:14px; }
+.tour .phone { display:grid; width:56%; }
+.tour__screen { grid-area:1 / 1; opacity:0; transform:scale(1.03); transition:opacity .6s var(--ease), transform .8s var(--ease); }
+.tour__screen.is-on { opacity:1; transform:none; }
+.tour__tabs { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+.tour__tab {
+  position:relative; overflow:hidden; text-align:left; display:flex; flex-direction:column; gap:2px;
+  padding:12px 14px 14px; border-radius:12px; border:1px solid var(--night-line); background:rgba(13,22,40,.55);
+  transition:border-color .4s, background .4s; text-shadow:none;
+}
+.tour__tab b { font-weight:500; font-size:14px; transition:color .4s; }
+.tour__tab span { font-size:12px; color:var(--night-mute); line-height:1.4; }
+.tour__tab i { position:absolute; left:0; bottom:0; height:2px; width:100%; background:var(--brass); transform:scaleX(0); transform-origin:left; }
+.tour__tab:hover { border-color:rgba(201,168,76,.4); }
+.tour__tab[aria-selected="true"] { border-color:rgba(201,168,76,.6); background:rgba(201,168,76,.08); }
+.tour__tab[aria-selected="true"] b { color:var(--brass); }
+.tour.is-playing .tour__tab[aria-selected="true"] i { animation:tourbar var(--tour, 4s) linear forwards; }
+@keyframes tourbar { to { transform:scaleX(1); } }
+
+/* Bottone oro: la call to action principale di una sezione */
+.btn--gold, .night .btn--gold { background:var(--brass); border-color:var(--brass); color:var(--night); box-shadow:0 14px 40px -12px rgba(201,168,76,.55); }
+.btn--gold::before, .night .btn--gold::before { background:var(--ink); }
+.btn--gold:hover, .night .btn--gold:hover { color:var(--night); border-color:var(--ink); }
+.case__stage--link { cursor:pointer; }
+.case__stage--link .phone { transition:transform .7s var(--ease); }
+.case__stage--link:hover .phone { transform:translateY(-8px) scale(1.02); }
+
+/* Casi studio (pagina Digital): ogni <article class="case-card"> e un caso.
+   Per aggiungerne uno basta copiare l'article e cambiare testi, numero e schermata. */
+.cases { display:grid; gap:clamp(28px, 4vw, 48px); }
+.case-card {
+  position:relative; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(32px, 5vw, 72px); align-items:center;
+  padding:clamp(20px, 3.4vw, 48px); border-radius:22px; border:1px solid rgba(201,168,76,.32);
+  background:linear-gradient(160deg, rgba(22,34,61,.88), rgba(13,22,40,.82)); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(246,244,238,.08);
+}
+.case-card::before { content:''; position:absolute; left:clamp(20px, 3.4vw, 48px); right:clamp(20px, 3.4vw, 48px); top:-1px; height:1px; background:linear-gradient(90deg, transparent, var(--brass), transparent); }
+.case-card .case__stage { aspect-ratio:4/5; border-radius:16px; background:radial-gradient(circle at 50% 45%, rgba(201,168,76,.22), transparent 62%), rgba(10,18,34,.6); }
+.case-card__peek {
+  position:absolute; z-index:2; right:16px; bottom:16px; display:inline-flex; align-items:center; gap:8px;
+  height:36px; padding:0 16px; border-radius:999px; font-size:12px; letter-spacing:.08em; text-shadow:none;
+  background:rgba(13,22,40,.85); border:1px solid rgba(201,168,76,.5); color:var(--brass);
+  transition:background .4s, color .4s;
+}
+.case-card__peek svg { width:14px; height:14px; }
+.case__stage--link:hover .case-card__peek { background:var(--brass); color:var(--night); }
+.case-card__top { display:flex; align-items:center; gap:20px; margin-bottom:20px; }
+.case-card__top .status { margin:0; }
+.case-card__num { font-family:var(--font-d); font-style:italic; font-weight:300; font-size:40px; line-height:1; color:var(--brass); }
+.case-card .h2 { margin-bottom:24px; }
+.case-card .case__meta { margin:32px 0; }
+.case-card__cta { display:flex; gap:14px; flex-wrap:wrap; }
+.case-card__cta .btn--gold { height:60px; padding:0 36px; font-size:14px; }
+.case-card .case-card__features { grid-column:1 / -1; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0 40px; }
 
 /* Lista caratteristiche */
 .features { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 56px; }
@@ -461,6 +580,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .bk__done-mark { width:72px; height:72px; margin:0 auto 28px; display:grid; place-items:center; border:1px solid var(--brass); border-radius:50%; color:var(--brass); font-size:26px; }
 .bk__done .h3 { margin-bottom:18px; }
 .bk__done .lead { margin:0 auto; }
+.bk__done .bk__note { margin-top:14px; }
 .bk__done strong { color:var(--ink); font-weight:500; }
 .bk__done .bk__nav { justify-content:center; }
 .bk .bk__alt { margin-top:clamp(56px, 8vw, 96px); padding-top:28px; border-top:1px solid var(--line); font-size:14px; color:var(--ink-3); }
@@ -488,7 +608,9 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .js [data-reveal="2"] { transition-delay:.12s; }
 .js [data-reveal="3"] { transition-delay:.24s; }
 .js [data-reveal="4"] { transition-delay:.36s; }
-.js .reveal-lines .line { display:block; overflow:hidden; padding-bottom:.06em; }
+/* overflow:hidden serve all'animazione, ma taglierebbe le lettere con la gamba (g, p, q):
+   lo spazio sotto la riga ospita la discendente, il margine negativo lo restituisce */
+.js .reveal-lines .line { display:block; overflow:hidden; padding-bottom:.2em; margin-bottom:-.14em; }
 .js .reveal-lines .line > span { display:block; transform:translateY(110%); transition:transform 1.3s var(--ease); }
 .js .reveal-lines.is-in .line > span { transform:none; }
 .js .reveal-lines .line:nth-child(2) > span { transition-delay:.12s; }
@@ -535,6 +657,18 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   .sec__head { gap:24px; }
   .hero__foot { gap:28px; }
   .hero-stage__phone { width:min(180px, 46%); order:-1; justify-self:start; margin-bottom:8px; }
+  .mock { justify-self:start; max-width:520px; padding-right:7%; }
+  .mock__phone { right:0; }
+  .mock__toast { left:0; }
+  .case-card { grid-template-columns:minmax(0,1fr); }
+  .case-card .case__stage { aspect-ratio:4/5; }
+  .case__stage .phone { width:52%; }
+  .case-card .tour .phone { width:58%; }
+  .case__stage--trio .phone--l, .case__stage--trio .phone--r { width:38%; }
+  .case__stage--trio .phone--l { transform:translateX(-62%) rotate(-7deg); }
+  .case__stage--trio .phone--r { transform:translateX(62%) rotate(7deg); }
+  .case__stage { aspect-ratio:4/5; }
+  .case-card .case-card__features { grid-template-columns:minmax(0,1fr); }
   .tiles { grid-template-columns:minmax(0,1fr); gap:16px; }
   .tile__img { aspect-ratio:16/10; }
   .tile__desc { font-size:14px; }
@@ -571,4 +705,12 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   .bk__slot { min-width:0; }
   .bk__summary { grid-template-columns:minmax(0,1fr); gap:14px; }
   .bk__nav { flex-direction:column-reverse; }
+  .mock__meta, .mock__chips, .mock__nav span { display:none; }
+  .mock__nav em { margin-right:30%; }
+  .mock__hero { right:34%; }
+  .mock__title { font-size:22px; }
+  .mock { padding-bottom:22%; }
+  .mock__toast { bottom:0; padding:8px 12px 8px 8px; }
+  .case-card { border-radius:18px; }
+  .case-card__num { font-size:32px; }
 }

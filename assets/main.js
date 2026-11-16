@@ -43,6 +43,43 @@ document.documentElement.classList.add('js');
   }
 
 
+  // Tour dell'app (caso studio): le schermate si alternano da sole, oppure al click sulle linguette.
+  // Si ferma col mouse sopra, fuori dallo schermo e se l'utente ha chiesto meno movimento.
+  document.querySelectorAll('[data-tour]').forEach(tour => {
+    const tabs = [...tour.querySelectorAll('[role="tab"]')];
+    const screens = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+    const DURATA = 4000;
+    tour.style.setProperty('--tour', DURATA + 'ms');
+    let i = 0, timer = 0, visibile = false, sopra = false;
+    const mostra = n => {
+      i = (n + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+      screens.forEach((s, k) => s.classList.toggle('is-on', k === i));
+      // riavvia la barretta di avanzamento
+      const bar = tabs[i].querySelector('i'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+    };
+    const ferma = () => { clearInterval(timer); timer = 0; tour.classList.remove('is-playing'); };
+    const avvia = () => {
+      ferma();
+      if (reduceMotion || !visibile || sopra || document.hidden) return;
+      tour.classList.add('is-playing'); mostra(i);
+      timer = setInterval(() => mostra(i + 1), DURATA);
+    };
+    tabs.forEach((t, k) => t.addEventListener('click', () => { mostra(k); avvia(); }));
+    tour.querySelector('[role="tablist"]').addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault(); mostra(i + d); tabs[i].focus(); avvia();
+    });
+    tour.addEventListener('mouseenter', () => { sopra = true; ferma(); });
+    tour.addEventListener('mouseleave', () => { sopra = false; avvia(); });
+    document.addEventListener('visibilitychange', avvia);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { visibile = e.isIntersecting; avvia(); }, { threshold: 0.4 }).observe(tour);
+    }
+    mostra(0);
+  });
+
   // Menu mobile
   function setMenu(open) {
     root.classList.toggle('menu-open', open);

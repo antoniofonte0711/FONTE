@@ -126,7 +126,7 @@
       </div>
       <div class="tiles">
         <a href="Digital.html" class="tile" data-reveal>
-          <span class="tile__img tile__img--icon"><img src="images/swimline-icon.png" alt="" loading="lazy"></span>
+          <span class="tile__img"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900&q=75" alt="" loading="lazy"></span>
           <span class="tile__body">
             <span class="tile__num">01</span>
             <span class="tile__name">Digital</span>
@@ -161,9 +161,12 @@
     <div class="sec__bg" data-parallax="0.12" aria-hidden="true"><img src="https://images.unsplash.com/photo-1561754825-6f9d7b82322d?w=1800&q=70" alt="" loading="lazy"></div>
     <div class="wrap">
       <div class="case">
-        <div class="case__stage" data-reveal>
-          <div class="phone" data-parallax="0.08"><img src="images/swimline-app.jpg" alt="Schermata iniziale di SwimLine: accesso per coach, atleti e genitori" width="375" height="812" loading="lazy"></div>
-        </div>
+        <a href="Digital.html#swimline" class="case__stage case__stage--link case__stage--trio" data-reveal aria-label="Leggi il caso SwimLine">
+          <!-- Schermate vere dell'app (dati demo), in images/swimline/ a 780x1560: per cambiarle basta sostituire i file -->
+          <div class="phone phone--l" aria-hidden="true"><img src="images/swimline/tempi.webp" alt="" width="780" height="1560" loading="lazy"></div>
+          <div class="phone phone--r" aria-hidden="true"><img src="images/swimline/progressi.webp" alt="" width="780" height="1560" loading="lazy"></div>
+          <div class="phone"><img src="images/swimline/oggi.webp" alt="SwimLine, schermata Oggi: l'allenamento del giorno con chilometri e difficoltà" width="780" height="1560" loading="lazy"></div>
+        </a>
         <div>
           <span class="label">Lavoro in evidenza — Digital</span>
           <h2 class="h2" id="lavori-title" style="margin:24px 0 28px" data-reveal>SwimLine,<br><em>la squadra in tasca.</em></h2>
@@ -175,10 +178,12 @@
             <div><dt>Tecnologia</dt><dd>React, Supabase</dd></div>
           </dl>
           <div class="hero__actions">
-            <a href="Digital.html#swimline" class="btn btn--solid">Leggi il caso
+            <a href="Digital.html#swimline" class="btn btn--gold">Leggi il caso
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a href="https://swim-line4.vercel.app" target="_blank" rel="noopener" class="btn">Apri SwimLine</a>
+            <a href="https://swim-line4.vercel.app" target="_blank" rel="noopener" class="btn">Apri SwimLine
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
           </div>
         </div>
       </div>

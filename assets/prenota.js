@@ -180,13 +180,6 @@
   });
 
   function fatto() {
-    const g = st.giorno.replace(/-/g, '');
-    const p = n => String(n).padStart(2, '0');
-    const gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-      + '&text=' + encodeURIComponent(`Call FONTE DPE · ${st.settore}`)
-      + `&dates=${g}T${p(st.ora)}0000/${g}T${p(st.ora)}3000&ctz=Europe/Rome`
-      + '&details=' + encodeURIComponent('Call gratuita di 30 minuti con Antonio Fonte. Il link arriva per email.');
-    $('[data-out="gcal"]').href = gcal;
     say('quando', `${fmt(st.giorno, { weekday: 'long', day: 'numeric', month: 'long' })} alle ${hh(st.ora)}`);
     form.reset();
     vai(4);
