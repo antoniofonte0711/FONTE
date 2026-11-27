@@ -1,0 +1,9 @@
+# Nota: su antoniofonte0711.github.io/FONTE/ Google legge solo il robots.txt alla radice del dominio.
+# Questo file diventa attivo quando il sito avra' un dominio proprio.
+User-agent: *
+Disallow: /prove/
+Disallow: /spot/
+Disallow: /supabase/
+Disallow: /api/
+
+Sitemap: https://antoniofonte0711.github.io/FONTE/sitemap.xml
