@@ -107,6 +107,24 @@ document.documentElement.classList.add('js');
     items.forEach(el => el.classList.add('is-in'));
   }
 
+  // Telefono: pulsante della call fisso in basso, dopo l'apertura e finché non si arriva ai contatti
+  const hero = document.querySelector('.hero-full');
+  const cta = document.querySelector('.header .nav__cta');
+  if (hero && cta) {
+    const fissa = document.createElement('a');
+    fissa.className = 'call-fissa';
+    fissa.href = cta.getAttribute('href');
+    fissa.textContent = 'Prenota la call gratuita';
+    document.body.appendChild(fissa);
+    const contatti = document.getElementById('contatti');
+    const aggiorna = () => {
+      const arrivato = contatti && contatti.getBoundingClientRect().top < window.innerHeight;
+      fissa.classList.toggle('is-su', window.scrollY > hero.offsetHeight * 0.8 && !arrivato);
+    };
+    window.addEventListener('scroll', aggiorna, { passive: true });
+    aggiorna();
+  }
+
   // Anno nel footer
   document.querySelectorAll('.js-year').forEach(el => { el.textContent = new Date().getFullYear(); });
 })();

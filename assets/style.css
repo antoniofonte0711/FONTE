@@ -714,3 +714,63 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   .case-card { border-radius:18px; }
   .case-card__num { font-size:32px; }
 }
+
+/* ---------- Un colore per sezione ----------
+   Il sito resta blu, bianco e oro; il colore acceso serve a portare l'occhio sulla call.
+   Verde = Digital, arancione = Property, rosa = Experience. Home = verde. */
+:root { --verde:#00ff85; --arancio:#ff7a00; --rosa:#ff2e97; --accento:var(--verde); }
+.sez-digital { --accento:var(--verde); }
+.sez-property { --accento:var(--arancio); }
+.sez-experience { --accento:var(--rosa); }
+
+/* menu: ogni voce ha la lineetta del suo colore */
+.nav__link::after { background:var(--accento); height:2px; }
+.nav__link[href="Digital.html"]::after { background:var(--verde); }
+.nav__link[href="immobiliare.html"]::after { background:var(--arancio); }
+.nav__link[href="Experience.html"]::after { background:var(--rosa); }
+
+/* cornice luminosa sul pulsante che porta alla call */
+.btn.btn--accento { outline:3px solid var(--accento); outline-offset:4px; box-shadow:0 0 26px -2px color-mix(in srgb, var(--accento) 75%, transparent); }
+
+/* freccia ondulata che lo indica */
+.hero__actions--freccia, .cta__actions { position:relative; }
+.hero__actions--freccia { flex-wrap:wrap; }
+.freccia { position:absolute; left:96px; bottom:calc(100% + 8px); width:100px; height:118px; color:var(--accento); pointer-events:none; filter:drop-shadow(0 0 7px color-mix(in srgb, var(--accento) 80%, transparent)); }
+.freccia path { stroke-dasharray:1; stroke-dashoffset:1; animation:disegna .9s var(--ease) 1.2s forwards; }
+.freccia path + path { animation-delay:1.95s; animation-duration:.3s; }
+@keyframes disegna { to { stroke-dashoffset:0; } }
+.freccia--fine { left:calc(50% + 168px); bottom:-14px; width:78px; height:92px; transform:rotate(62deg); }
+
+/* riga che toglie i dubbi, sotto i pulsanti */
+.hero__nota { width:0; min-width:100%; order:2; margin-top:4px; font-size:13px; letter-spacing:.04em; color:var(--night-mute); }
+
+/* Digital ha i pulsanti a sinistra: il pulsante della call va a destra, con la freccia di fianco */
+@media (min-width:861px) {
+  .hero-full--stage .hero__actions .btn--solid { order:1; }
+  .hero-full--stage .freccia { left:414px; bottom:auto; top:-14px; width:78px; height:92px; transform:rotate(62deg); }
+}
+@media (max-width:860px) { .freccia { display:none; } }
+@media (prefers-reduced-motion: reduce) { .freccia path { animation:none; stroke-dashoffset:0; } }
+
+/* telefono: pulsante della call sempre a portata di pollice */
+.call-fissa { display:none; }
+@media (max-width:860px) {
+  .call-fissa { display:flex; position:fixed; left:16px; right:16px; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:30; height:54px; align-items:center; justify-content:center; border-radius:999px; background:var(--accento); color:var(--night); font-size:14px; font-weight:500; letter-spacing:.04em; box-shadow:0 12px 30px -8px rgba(0,0,0,.7); transform:translateY(160%); visibility:hidden; transition:transform .45s var(--ease), visibility .45s; }
+  .call-fissa.is-su { transform:none; visibility:visible; }
+}
+
+/* home: le tre caselle con la cornice del proprio settore */
+.tile[href="Digital.html"] { --settore:var(--verde); }
+.tile[href="immobiliare.html"] { --settore:var(--arancio); }
+.tile[href="Experience.html"] { --settore:var(--rosa); }
+.tile[href] { border-color:color-mix(in srgb, var(--settore) 70%, transparent); }
+.tile[href] .tile__arr { border-color:var(--settore); color:var(--settore); }
+.tile[href]:hover { border-color:var(--settore); }
+.tile[href]:hover .tile__arr { background:var(--settore); border-color:var(--settore); color:var(--night); }
+
+/* prenotazione: ogni scelta ha il suo colore */
+.bk__sector[data-settore="Digital"] { --settore:var(--verde); }
+.bk__sector[data-settore="Property"] { --settore:var(--arancio); }
+.bk__sector[data-settore="Experience"] { --settore:var(--rosa); }
+.bk__sector[data-settore] { border-color:color-mix(in srgb, var(--settore) 70%, transparent); }
+.bk__sector[data-settore]:hover, .bk__sector[data-settore].is-sel { border-color:var(--settore); }
