@@ -5,8 +5,10 @@
   const TARDI = MEZZANOTTE + 3600e3;                    // chi apre dopo le 01:00 trova gli auguri
   const FINE = MEZZANOTTE + 12 * 3600e3;                // a mezzogiorno si spegne tutto
   // Lo spettacolo dura un minuto (zero esatto a 10 s), poi il finale si ripete.
-  const PRINCIPALE = { url: 'spettacolo.mp4', durata: 60 };
-  const FINALE = { url: 'finale.mp4', durata: 15 };
+  // I video stanno in un archivio privato: l'indirizzo arriva solo con un biglietto valido
+  const PRINCIPALE = { url: '', durata: 60 };
+  const FINALE = { url: '', durata: 15 };
+  const SERVIZIO = 'https://vvumumslmpmifqxqapdx.supabase.co/functions/v1/capodanno';
   const CLIP = [PRINCIPALE, FINALE].filter(Boolean);
   const ANTICIPO = 0.07;    // secondi che un video pronto impiega a partire dopo play()
   const SCARTO_MAX = 0.3;
@@ -334,6 +336,89 @@
     vista('spento');
   }
 
+  /* ---------- Biglietto ---------- */
+
+  let biglietto = null;
+  const MEMORIA = 'capodanno-biglietto';
+  const ricorda = c => { try { c ? localStorage.setItem(MEMORIA, c) : localStorage.removeItem(MEMORIA); } catch (e) {} };
+
+  async function chiedi(dati) {
+    const stop = new AbortController();
+    const limite = setTimeout(() => stop.abort(), 20000);
+    try {
+      const r = await fetch(SERVIZIO, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dati), signal: stop.signal });
+      const corpo = await r.json();
+      if (!r.ok) throw Object.assign(new Error(corpo.errore), { stato: r.status });
+      return corpo;
+    } finally { clearTimeout(limite); }
+  }
+
+  async function entra(dati) {
+    const b = await chiedi({ azione: 'entra', ...dati });
+    biglietto = b;
+    ricorda(b.codice);
+    PRINCIPALE.url = b.video.spettacolo;
+    FINALE.url = b.video.finale;
+    document.body.classList.remove('senza');
+    $('cassa').hidden = true;
+    $('biglietto').innerHTML = 'Biglietto attivo. Su un altro schermo usa il codice <b></b>';
+    $('biglietto').querySelector('b').textContent = b.codice;
+    $('biglietto').hidden = false;
+    if (b.nome) {
+      $('dedica').textContent = 'Buon anno, ' + b.nome + '.';
+      $('per').textContent = b.nome + ', questo è il tuo anno.';
+      $('per').hidden = false;
+    }
+  }
+  function senzaBiglietto() {
+    document.body.classList.add('senza');
+    $('cassa').hidden = false;
+    $('stato').hidden = true;
+  }
+  const messaggio = e => (e && e.stato && e.message) || 'Non riesco a collegarmi. Controlla la rete e riprova.';
+  function avvisa(testo) { avviso(document.body.dataset.vista === 'dopo' ? 'avviso-dopo' : 'avviso', testo); if (document.body.dataset.vista === 'dopo') avviso('avviso', testo); }
+
+  $('cassa').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (document.activeElement === $('codice')) { $('entra').click(); return; }
+    if (!$('accetto').checked) { avvisa('Metti la spunta per avere subito il video.'); return; }
+    avvisa(''); $('compra').disabled = true;
+    try {
+      const r = await chiedi({ azione: 'compra', nome: $('nome').value, accetto: true });
+      location.assign(r.url);
+    } catch (err) { avvisa(messaggio(err)); $('compra').disabled = false; }
+  });
+  $('ho-codice').addEventListener('click', () => { $('riga-codice').hidden = false; $('codice').focus(); });
+  $('entra').addEventListener('click', async () => {
+    avvisa(''); $('entra').disabled = true;
+    try {
+      await entra({ codice: $('codice').value });
+      if (document.body.dataset.vista !== 'dopo') carica();
+    } catch (err) { avvisa(messaggio(err)); }
+    $('entra').disabled = false;
+  });
+
+  // Di ritorno dal pagamento, o su un dispositivo che ha gia' il codice
+  async function riconosci() {
+    const q = new URLSearchParams(location.search);
+    const pagato = q.get('pagato');
+    let codice = null;
+    try { codice = localStorage.getItem(MEMORIA); } catch (e) {}
+    if (!pagato && !codice) { senzaBiglietto(); return; }
+    for (let tentativo = 0; ; tentativo++) {
+      try {
+        await entra(pagato ? { pagato } : { codice });
+        if (pagato) { q.delete('pagato'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '')); }
+        return;
+      } catch (e) {
+        // Codice sbagliato o pagamento non riuscito: si torna alla cassa. Rete o servizio giu': si insiste
+        if (e.stato && e.stato < 500) { if (!pagato) ricorda(null); senzaBiglietto(); avviso('avviso', messaggio(e)); return; }
+        avviso('avviso', 'Sto verificando il biglietto, non chiudere la pagina…');
+        await attendi(Math.min(15000, 1000 * 2 ** tentativo));
+      }
+    }
+  }
+
   /* ---------- Ciclo: a ogni fotogramma si riparte dall'ora vera ---------- */
 
   const cifre = {};
@@ -356,6 +441,12 @@
   function passo() {
     if (!deciso || spento) return;
     const ora = adesso(), t = tempo();
+    if (!biglietto) {
+      if (ora >= INIZIO) { vista('dopo'); return; }
+      conto(ora); vista('conto');
+      return;
+    }
+    $('dedica').classList.toggle('on', inRiproduzione && video[su].clip === FINALE);
     if (!attivo) {
       if (ora >= TARDI) { vista('dopo'); return; }
       conto(ora); vista('conto');
@@ -409,10 +500,16 @@
       const tardi = risposta.then(() => adesso() >= TARDI || sync);   // per gli auguri basta la prima risposta
       await Promise.race([sync, tardi, attendi(2500)]);
     }
+    // Prima si controlla il biglietto, mentre il conto gia' scorre
+    conto(adesso()); vista(adesso() >= TARDI ? 'dopo' : 'conto');
+    senzaBiglietto(); $('cassa').hidden = true;
+    await riconosci();
+    if (biglietto) avviso('avviso', '');
     const ora = adesso();
     deciso = true;
     if (ora >= TARDI) { vista('dopo'); return; }
     vista('conto');
+    if (!biglietto) return;
     carica();
     // Ricaricata a spettacolo in corso: se il browser lo consente riparte da sola, altrimenti resta il pulsante
     if (ora >= INIZIO && await attiva(false)) { avviaProva(); passo(); }
