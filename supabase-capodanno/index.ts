@@ -42,9 +42,10 @@ async function video() {
 
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
-  if (req.method !== 'POST') return risposta({ errore: 'metodo' }, 405);
+  if (req.method !== 'POST' && req.method !== 'GET') return risposta({ errore: 'metodo' }, 405);
   try {
-    const q = await req.json();
+    // Aperta dal browser: copia i video se mancano e dice se la chiave di Stripe e' stata inserita
+    const q = req.method === 'GET' ? { azione: 'prepara' } : await req.json();
 
     // Copia una volta sola i video nell'archivio privato. Non accetta nulla da fuori: origine e nomi sono fissi.
     if (q.azione === 'prepara') {
@@ -58,7 +59,7 @@ Deno.serve(async req => {
         if (error) throw error;
         fatti.push(nome);
       }
-      return risposta({ copiati: fatti });
+      return risposta({ copiati: fatti, presenti: presenti?.map(f => f.name), stripe: Boolean(Deno.env.get('STRIPE_KEY')) });
     }
 
     if (q.azione === 'compra') {
