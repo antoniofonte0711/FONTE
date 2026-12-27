@@ -30,6 +30,8 @@
   // ?prova=20 finge che manchino 20 secondi a mezzanotte, contati dal clic sul pulsante.
   // Se si ricarica durante la prova, la prova prosegue da dove sarebbe arrivata.
   const parametro = new URLSearchParams(location.search).get('prova');
+  // ?tema=rosso per vedere l'altra versione dell'allarme
+  if (new URLSearchParams(location.search).get('tema') === 'rosso') document.body.classList.replace('nero', 'rosso');
   const PROVA = parametro !== null && parametro !== '' && isFinite(parametro) ? Number(parametro) : null;
   const CHIAVE = 'capodanno-prova';
   let provaDa = null;
@@ -361,14 +363,25 @@
     FINALE.url = b.video.finale;
     document.body.classList.remove('senza');
     $('cassa').hidden = true;
-    $('biglietto').innerHTML = 'Biglietto attivo. Su un altro schermo usa il codice <b></b>';
-    $('biglietto').querySelector('b').textContent = b.codice;
-    $('biglietto').hidden = false;
+    mostraCodice(b.codice, !!dati.pagato);
     if (b.nome) {
       $('dedica').textContent = 'Buon anno, ' + b.nome + '.';
       $('per').textContent = b.nome + ', questo è il tuo anno.';
       $('per').hidden = false;
     }
+  }
+  // Il codice si vede solo appena pagato (per qualche secondo) o quando lo si chiede
+  let nascondi;
+  function mostraCodice(codice, aperto) {
+    const p = $('biglietto');
+    clearTimeout(nascondi);
+    p.textContent = aperto ? 'Biglietto attivo. Su un altro schermo usa il codice ' : 'Biglietto attivo · ';
+    const el = document.createElement(aperto ? 'b' : 'button');
+    el.textContent = aperto ? codice : 'mostra il codice';
+    if (!aperto) { el.type = 'button'; el.className = 'piccolo'; el.addEventListener('click', () => mostraCodice(codice, true)); }
+    p.append(el);
+    p.hidden = false;
+    if (aperto) nascondi = setTimeout(() => mostraCodice(codice, false), 20000);
   }
   function senzaBiglietto() {
     document.body.classList.add('senza');
@@ -434,7 +447,9 @@
     scrivi('ore', Math.floor(s / 3600) % 24);
     scrivi('minuti', Math.floor(s / 60) % 60);
     scrivi('secondi', s % 60);
-    document.body.classList.toggle('ultimo', s < 60);   // ultimo minuto: solo i secondi, in oro
+    document.body.classList.toggle('ultimo', s < 60);   // ultimo minuto: restano solo i secondi
+    document.body.classList.toggle('bianco', s <= 20);  // ultimi 20: bianco, come il video
+    document.body.classList.toggle('sirena-on', s <= 20 && s > 11);
   }
 
   let deciso = false;

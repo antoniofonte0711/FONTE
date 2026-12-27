@@ -103,18 +103,111 @@ body { background:#fff; color:var(--blu); font-family:'Inter Display', system-ui
 .dedica { position:absolute; z-index:3; left:4vw; right:4vw; top:calc((100% - min(100%, 56.25vw)) / 2 + min(56.25vw, 100vh) * .07); text-align:center; font-weight:700; font-size:min(4.6vw, 8vh); line-height:1.1; color:var(--blu); text-shadow:0 0 18px #fff, 0 0 6px #fff; opacity:0; transition:opacity .8s; }
 .dedica.on { opacity:1; }
 .vista--dopo .per { margin-top:3vh; font-size:clamp(20px, 3vw, 54px); font-weight:700; }
+
+/* ---------- Allarme: rosso o nero fino ai 20 secondi, poi bianco ---------- */
+.testata, .piede, .due, .cornice, .sirena { display:none; }
+.allarme[data-vista="conto"] { --fondo:#050000; --segno:#ff2a14; --testo:#f6d3a8; transition:background-color 1.4s, color 1.4s; }
+.allarme.rosso[data-vista="conto"] { --fondo:#c90a05; --segno:#0c0000; --testo:#0c0000; }
+.allarme[data-vista="conto"]:not(.bianco) { background-color:var(--fondo); color:var(--testo); }
+.allarme.nero[data-vista="conto"]:not(.bianco) { background-image:radial-gradient(rgba(255,40,20,.17) 1.2px, transparent 1.7px); background-size:14px 14px; }
+.allarme.rosso[data-vista="conto"]:not(.bianco) { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .45 0 0 0 -.14'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23f)'/%3E%3C/svg%3E"), radial-gradient(ellipse at center, #dd0f06 30%, #a40500 100%); }
+
+.allarme[data-vista="conto"] .testata { display:flex; flex-direction:column; align-items:center; gap:1.4vh; margin-bottom:4vh; font-weight:700; text-transform:uppercase; transition:opacity 1s; }
+.triangolo { position:relative; width:min(15vh, 24vw); aspect-ratio:1.15; }
+.triangolo svg { position:relative; width:100%; height:100%; overflow:visible; fill:none; stroke:var(--segno); stroke-width:7; stroke-linejoin:round; animation:battito 1s ease-out infinite; }
+.triangolo svg .pieno { fill:var(--segno); stroke:none; }
+.rosso .triangolo svg .corpo { fill:var(--segno); }
+.rosso .triangolo svg .pieno { fill:#c90a05; }
+.triangolo i { position:absolute; left:50%; top:60%; width:100%; aspect-ratio:1; margin:-50% 0 0 -50%; border:2px solid var(--segno); border-radius:50%; opacity:0; animation:onda 2.4s linear infinite; }
+.triangolo i:nth-child(2) { animation-delay:.8s; } .triangolo i:nth-child(3) { animation-delay:1.6s; }
+@keyframes onda { from { transform:scale(.6); opacity:.7; } to { transform:scale(1.75); opacity:0; } }
+@keyframes battito { 0% { transform:scale(1.08); } 45%, 100% { transform:scale(1); } }
+.attenzione { margin-top:1.2vh; font-size:min(6.2vw, 6.4vh); letter-spacing:.34em; margin-right:-.34em; color:var(--segno); }
+.missione { font-size:min(3.3vw, 3.4vh); letter-spacing:.3em; margin-right:-.3em; }
+.allarme[data-vista="conto"] .piede { display:flex; justify-content:center; align-items:center; gap:2vw; width:100%; margin-top:4vh; font-weight:700; font-size:min(2.6vw, 2.8vh); letter-spacing:.55em; }
+.piede::before, .piede::after { content:''; flex:1; height:2px; background:var(--segno); opacity:.7; }
+
+.allarme .conto { grid-template-columns:repeat(7, auto); column-gap:1.2vw; align-items:start; }
+.allarme .due { display:block; font-weight:700; font-size:min(9vw, 17vh); line-height:1.1; color:var(--segno); animation:lampo 1s steps(1) infinite; }
+@keyframes lampo { 50% { opacity:.25; } }
+.allarme .n { font-size:min(13.2vw, 27vh); color:var(--segno); }
+.allarme .u { color:var(--testo); font-weight:700; text-transform:uppercase; letter-spacing:.32em; margin-right:-.32em; font-size:clamp(11px, 1.3vw, 26px); }
+/* nero: cifre a LED. rosso: cifre stampate con il taglio dello stencil */
+.allarme.nero .n b { background:radial-gradient(circle, #ffd0a0 0 16%, #ff3a1c 40%, #c40a00 75%) 0 0/.052em .052em; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 0 .07em rgba(255,30,10,.75)); }
+.allarme.rosso .n b { -webkit-mask:linear-gradient(90deg, #000 0 47%, transparent 47% 53%, #000 53%); mask:linear-gradient(90deg, #000 0 47%, transparent 47% 53%, #000 53%); }
+
+.allarme.ultimo .conto { display:block; }
+.allarme.ultimo .due { display:none; }
+.allarme.ultimo .n { font-size:min(40vh, 70vw); background:none; -webkit-text-fill-color:currentColor; }
+.allarme.ultimo.nero .n b { background-size:.022em .022em; }
+
+/* ultimi 20 secondi: bianco, cifre oro come quelle del video */
+.allarme.bianco[data-vista="conto"] { background-color:#fff; }
+.allarme.bianco[data-vista="conto"] .cornice { opacity:0; }
+.allarme.bianco .testata, .allarme.bianco .piede { display:none; }
+.allarme.bianco .n { font-size:min(82vh, 74vw); }
+.allarme.bianco.ultimo .n b { background:linear-gradient(105deg, #8f5c0a 8%, #d9a53a 38%, #a86f10 58%, #e6bb5c 88%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:none; -webkit-mask:none; mask:none; animation:entra 1.2s ease-out; }
+@keyframes entra { from { opacity:.2; } }
+
+.allarme[data-vista="conto"] .cornice { display:block; position:fixed; inset:1vh 1vw; pointer-events:none; opacity:.75; transition:opacity 1s;
+  background:repeating-linear-gradient(90deg, var(--segno) 0 2px, transparent 2px 3.2vw) top/100% 1.6vh no-repeat, repeating-linear-gradient(90deg, var(--segno) 0 2px, transparent 2px 3.2vw) bottom/100% 1.6vh no-repeat; }
+/* sirena: un lampo rosso al secondo, fino agli 11 */
+.allarme.sirena-on[data-vista="conto"] .sirena { display:block; position:fixed; inset:0; z-index:2; pointer-events:none; background:radial-gradient(ellipse at center, rgba(255,0,0,.12) 20%, rgba(235,0,0,.85) 100%); opacity:0; animation:sirena 1s ease-in-out infinite; }
+@keyframes sirena { 45% { opacity:1; } }
+
+/* comandi leggibili sul fondo scuro */
+.allarme[data-vista="conto"]:not(.bianco) :is(.stato, .prova, .biglietto, .spunta, .piccolo, .cosa, .avviso) { color:var(--testo); }
+.allarme[data-vista="conto"]:not(.bianco) .btn { background:var(--testo); color:var(--fondo); }
+.allarme[data-vista="conto"]:not(.bianco) .campo { background:transparent; border-color:var(--testo); color:var(--testo); }
+.allarme[data-vista="conto"] .campo::placeholder { color:inherit; opacity:.7; }
+.allarme.bianco .cassa { display:none; }
+.attivo #biglietto { display:none; }
+
+.senza.allarme .n { font-size:min(13.2vw, 17vh); }
+.senza.allarme .due { font-size:min(8vw, 11vh); }
+.senza.allarme .triangolo { width:min(9vh, 20vw); }
+.senza.allarme .testata { gap:.8vh; margin-bottom:2vh; }
+.senza.allarme .piede { display:none; }
+.senza.allarme.ultimo .n { font-size:min(34vh, 60vw); }
+.senza.allarme.bianco .n { font-size:min(52vh, 60vw); }
+.senza.allarme.bianco .vista--conto { padding-bottom:32px; }
+@media (max-aspect-ratio:1/1) {
+  .allarme .conto { grid-template-columns:repeat(2, auto); gap:3vh 8vw; margin-bottom:6vh; }
+  .allarme .due { display:none; }
+  .allarme .n { font-size:min(26vw, 14vh); }
+  .allarme.ultimo .n { font-size:58vw; }
+  .allarme.bianco .n { font-size:66vw; }
+  .senza.allarme .conto { margin-bottom:0; gap:1.5vh 8vw; }
+  .senza.allarme .n { font-size:min(20vw, 8.5vh); }
+  .senza.allarme .vista--conto { justify-content:flex-start; padding-top:52px; }
+  .senza.allarme.ultimo .n, .senza.allarme.bianco .n { font-size:58vw; }
+}
+.allarme:not(.attivo):not(.senza) .vista--conto { padding-bottom:13vh; }
+.allarme:not(.attivo):not(.senza) .piede { display:none; }
+@media (prefers-reduced-motion:reduce) { .triangolo svg, .triangolo i, .allarme .due, .sirena { animation:none !important; } }
 </style>
 </head>
-<body data-vista="attesa">
+<body data-vista="attesa" class="allarme nero">
 
 <main>
   <section class="vista vista--conto" aria-label="Conto alla rovescia">
+    <header class="testata">
+      <div class="triangolo" aria-hidden="true"><i></i><i></i><i></i>
+        <svg viewBox="0 0 115 100"><path class="corpo" d="M57.5 7 108 93H7Z"/><path class="pieno" d="M51 34h13l-3 33h-7Z"/><circle class="pieno" cx="57.5" cy="79" r="6.5"/></svg>
+      </div>
+      <p class="attenzione">Attenzione</p>
+      <p class="missione">Rilascio bomba 2027 tra</p>
+    </header>
     <div class="conto" role="timer">
       <div><span class="n" id="giorni"></span><span class="u">giorni</span></div>
+      <span class="due" aria-hidden="true">:</span>
       <div><span class="n" id="ore"></span><span class="u">ore</span></div>
+      <span class="due" aria-hidden="true">:</span>
       <div><span class="n" id="minuti"></span><span class="u">minuti</span></div>
+      <span class="due" aria-hidden="true">:</span>
       <div><span class="n" id="secondi"></span><span class="u">secondi</span></div>
     </div>
+    <p class="piede" aria-hidden="true">Capodanno</p>
   </section>
   <div class="sotto">
     <p class="avviso" id="avviso" role="alert" hidden></p>
@@ -135,6 +228,9 @@ body { background:#fff; color:var(--blu); font-family:'Inter Display', system-ui
       <p class="biglietto">Venditore: Antonio Fonte, FONTE DPE, Milano · <a href="mailto:AntonioFonte0711@gmail.com" style="color:inherit">assistenza</a></p>
     </form>
   </div>
+
+  <div class="cornice" aria-hidden="true"></div>
+  <div class="sirena" aria-hidden="true"></div>
 
   <section class="vista vista--dopo">
     <h1 class="titolo">Buon <em>2027</em></h1>
