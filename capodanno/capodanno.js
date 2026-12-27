@@ -470,7 +470,7 @@
     document.body.classList.toggle('ultimo', s < 60);   // ultimo minuto: restano solo i secondi
     document.body.classList.toggle('bianco', s <= 20);  // ultimi 20: bianco, come il video
     tramonto(MEZZANOTTE - ora);
-    if (window.vestiLed) vestiLed();
+    if (window.pannelloLed) pannelloLed(s);
   }
 
   let deciso = false;
