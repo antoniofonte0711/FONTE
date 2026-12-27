@@ -4,10 +4,9 @@
   const INIZIO = MEZZANOTTE - 10000;                    // il video parte dieci secondi prima
   const TARDI = MEZZANOTTE + 3600e3;                    // chi apre dopo le 01:00 trova gli auguri
   const FINE = MEZZANOTTE + 12 * 3600e3;                // a mezzogiorno si spegne tutto
-  // Per ora c'e' solo la prova dei primi 30 secondi: alla fine resta sull'ultimo fotogramma.
-  // Quando ci sara' il finale da ripetere: FINALE = { url: '...', durata: secondi }
-  const PRINCIPALE = { url: 'prova-30s.mp4', durata: 30 };
-  const FINALE = null;
+  // Lo spettacolo dura un minuto (zero esatto a 10 s), poi il finale si ripete.
+  const PRINCIPALE = { url: 'spettacolo.mp4', durata: 60 };
+  const FINALE = { url: 'finale.mp4', durata: 15 };
   const CLIP = [PRINCIPALE, FINALE].filter(Boolean);
   const ANTICIPO = 0.07;    // secondi che un video pronto impiega a partire dopo play()
   const SCARTO_MAX = 0.3;
