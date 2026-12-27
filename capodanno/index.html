@@ -185,6 +185,12 @@ body { background:#fff; color:var(--blu); font-family:'Inter Display', system-ui
 }
 .allarme:not(.attivo):not(.senza) .vista--conto { padding-bottom:13vh; }
 .allarme:not(.attivo):not(.senza) .piede { display:none; }
+/* Conto su un'unica griglia di LED (versione nera): il disegno e' tutto in led.js */
+.led-tela { display:none; }
+.led[data-vista="conto"] .led-tela { display:block; position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; transition:opacity .7s; }
+.led.bianco[data-vista="conto"] .led-tela { opacity:0; }
+.led[data-vista="conto"]:not(.bianco) :is(.testata, .piede, .conto) { opacity:0; }
+.led[data-vista="conto"] .cornice { display:none; }
 @media (prefers-reduced-motion:reduce) { .triangolo svg, .triangolo i, .allarme .due { animation:none !important; } }
 </style>
 </head>
@@ -251,6 +257,7 @@ body { background:#fff; color:var(--blu); font-family:'Inter Display', system-ui
   <p class="prova" id="prova" hidden>Prova · <button id="ricomincia">Ricomincia</button></p>
 </main>
 
+<script src="led.js"></script>
 <script src="capodanno.js"></script>
 </body>
 </html>
