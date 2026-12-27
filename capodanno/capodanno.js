@@ -54,9 +54,15 @@
     try { sessionStorage.setItem(CHIAVE, JSON.stringify({ prova: PROVA, da: provaDa })); } catch (e) {}
   }
 
+  // ?alle=21:45 fa scattare la mezzanotte a quell'ora italiana di oggi: per provare la serata vera.
+  // Vale solo per chi apre quel link.
+  const alle = /^([01]?\d|2[0-3]):?([0-5]\d)$/.exec(new URLSearchParams(location.search).get('alle') || '');
+  const anticipo = !alle ? 0 : MEZZANOTTE - Date.parse(new Date(Date.now() + 3600e3).toISOString().slice(0, 10)
+    + 'T' + alle[1].padStart(2, '0') + ':' + alle[2] + ':00+01:00');
+
   function adesso() {
     if (PROVA !== null) return MEZZANOTTE - PROVA * 1000 + (provaDa === null ? 0 : Date.now() - provaDa);
-    return performance.now() + scarto;
+    return performance.now() + scarto + anticipo;
   }
 
   async function dataServer() {
