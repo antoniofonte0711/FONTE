@@ -195,13 +195,12 @@ body { background:#fff; color:var(--blu); font-family:'Inter Display', system-ui
 body.senza .led-tela, body.senza .alba, body.senza .cifre3d { display:none !important; }
 body.senza.allarme[data-vista="conto"] { background:#050000; }
 body.senza.allarme[data-vista="conto"] :is(.testata, .piede, .cornice) { display:none; }
-body.senza.allarme[data-vista="conto"] .vista--conto { justify-content:center; padding:0 5vw 36vh; }
-@media (max-aspect-ratio:1/1) { body.senza.allarme[data-vista="conto"] .vista--conto { padding-bottom:44vh; } }
-body.senza.allarme[data-vista="conto"] .conto { display:grid; grid-template-columns:repeat(7, auto); column-gap:1.2vmin; margin:0; opacity:1; visibility:visible; }
-body.senza.allarme[data-vista="conto"] .n { font-size:min(8vw, 9vh); color:#ff2a14; }
-body.senza.allarme[data-vista="conto"] .n b { background:none; -webkit-text-fill-color:currentColor; filter:none; -webkit-mask:none; mask:none; }
-body.senza.allarme[data-vista="conto"] .due { display:block; font-size:min(6vw, 7vh); line-height:1.1; animation:none; }
-body.senza.allarme[data-vista="conto"] .u { font-size:clamp(10px, 1vw, 16px); letter-spacing:.2em; margin:1vh -.2em 0 0; }
+body.senza.allarme[data-vista="conto"] .vista--conto { display:none; }
+body.senza .sotto { top:0; bottom:0; justify-content:center; }
+.vignetta { display:none; }
+body.senza[data-vista="conto"] .vignetta { display:block; position:fixed; z-index:5; top:max(16px, env(safe-area-inset-top)); right:16px; padding:10px 14px 12px; border:1px solid rgba(255,44,16,.55); border-radius:12px; background:#120303; text-align:center; font-variant-numeric:tabular-nums; }
+.vignetta b { display:block; font-weight:700; font-size:clamp(18px, 1.5vw, 28px); color:#ff2a14; }
+.vignetta span { display:block; margin-top:2px; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#f6d3a8; opacity:.75; }
 @media (prefers-reduced-motion:reduce) { .triangolo svg, .triangolo i, .allarme .due { animation:none !important; } }
 </style>
 </head>
@@ -264,11 +263,12 @@ body.senza.allarme[data-vista="conto"] .u { font-size:clamp(10px, 1vw, 16px); le
     <p class="dedica" id="dedica"></p>
   </div>
 
+  <div class="vignetta" aria-hidden="true"><b id="finto">00:00:00:10</b><span>Anteprima</span></div>
   <p class="stato" id="stato" hidden></p>
   <p class="prova" id="prova" hidden>Prova · <button id="ricomincia">Ricomincia</button></p>
 </main>
 
 <script src="led.js"></script>
-<script src="capodanno.js?v=3"></script>
+<script src="capodanno.js?v=4"></script>
 </body>
 </html>

@@ -467,6 +467,14 @@
     }
     document.body.classList.toggle('tre', si);
   }
+  // Il riquadro di chi non ha pagato: un conto finto di dieci secondi, che non dice l'ora vera
+  let vistaDa = null;
+  function anteprima() {
+    if (vistaDa === null) vistaDa = performance.now();
+    const s = Math.max(0, 10 - Math.floor((performance.now() - vistaDa) / 1000));
+    const testo = '00:00:00:' + String(s).padStart(2, '0');
+    if ($('finto').textContent !== testo) $('finto').textContent = testo;
+  }
   function conto(ora) {
     // Senza biglietto niente spettacolo: solo il conto, piccolo e fermo, che arriva a zero e li' resta
     const paga = !document.body.classList.contains('senza');
@@ -477,7 +485,7 @@
     scrivi('secondi', s % 60);
     document.body.classList.toggle('ultimo', paga && s < 60);   // ultimo minuto: restano solo i secondi
     document.body.classList.toggle('bianco', paga && s <= 20);  // ultimi 20: bianco, come il video
-    if (!paga) { document.body.classList.remove('tre'); return; }
+    if (!paga) { document.body.classList.remove('tre'); anteprima(); return; }
     tramonto(MEZZANOTTE - ora);
     if (window.pannelloLed) pannelloLed(s);
   }
