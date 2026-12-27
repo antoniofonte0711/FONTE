@@ -20,6 +20,8 @@
   let scarto = Date.now() - performance.now();
   let deriva = scarto;      // per accorgersi che il dispositivo ha dormito o ha cambiato ora
   let sincronizzando = false, ultimaSync = 0;
+  let primaRisposta;
+  const risposta = new Promise(r => { primaRisposta = r; });
 
   // ?prova=20 finge che manchino 20 secondi a mezzanotte, contati dal clic sul pulsante.
   // Se si ricarica durante la prova, la prova prosegue da dove sarebbe arrivata.
@@ -78,7 +80,7 @@
         const lo = data - meta, hi = data + 1000 - meta;
         if (lo > max || hi < min) { min = lo; max = hi; fini = 0; }  // risposte incoerenti: si riparte
         else { min = Math.max(min, lo); max = Math.min(max, hi); }
-        if (i === 0) applica();
+        if (i === 0) { applica(); primaRisposta(); }
         if (max - min > 400) { await attendi(60); continue; }
         fini++;
         applica();
@@ -393,7 +395,10 @@
   (async function avvio() {
     // Vicino a mezzanotte e' l'ora del server a decidere che cosa mostrare, senza aspettarla piu' di tanto
     const sync = sincronizza();
-    if (INIZIO - adesso() < 3600e3) await Promise.race([sync, attendi(2500)]);
+    if (PROVA === null && INIZIO - adesso() < 3600e3) {
+      const tardi = risposta.then(() => adesso() >= TARDI || sync);   // per gli auguri basta la prima risposta
+      await Promise.race([sync, tardi, attendi(2500)]);
+    }
     const ora = adesso();
     deciso = true;
     if (ora >= TARDI) { vista('dopo'); return; }
