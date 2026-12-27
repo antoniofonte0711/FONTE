@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capodanno 2027 — FONTE DPE</title>
+<meta name="description" content="Il conto alla rovescia di FONTE DPE per la mezzanotte di Capodanno 2027.">
+<!-- Pagina non collegata al menu: togliere noindex solo quando Antonio lo decide -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d1628">
+<link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQ8JLY338M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DQ8JLY338M');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+html, body { height:100%; overflow:hidden; }
+[hidden] { display:none !important; }
+.vista {
+  position:fixed; inset:0; z-index:3; display:none;
+  flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  padding:max(32px, env(safe-area-inset-top)) var(--px) max(32px, env(safe-area-inset-bottom));
+}
+[data-vista="inizio"] .vista--inizio,
+[data-vista="conto"]  .vista--conto,
+[data-vista="dopo"]   .vista--dopo { display:flex; }
+
+.vista__logo { width:clamp(150px, 13vw, 258px); height:auto; margin-bottom:clamp(36px, 6vh, 72px); }
+.vista .lead { margin:28px auto 44px; }
+.vista .btn { height:auto; min-height:72px; padding:16px clamp(28px, 3vw, 56px); font-size:clamp(15px, 1.15vw, 22px); line-height:1.4; }
+
+.avviso {
+  margin-top:32px; max-width:36em; padding:18px 24px;
+  border:1px solid var(--brass); border-radius:16px;
+  font-size:clamp(15px, 1.1vw, 20px); line-height:1.55; color:var(--ink);
+}
+.stato, .prova {
+  position:fixed; z-index:4; bottom:max(24px, env(safe-area-inset-bottom));
+  font-size:clamp(12px, .9vw, 17px); letter-spacing:.06em; color:var(--ink-2);
+}
+.stato { right:var(--px); font-variant-numeric:tabular-nums; }
+.prova { left:var(--px); }
+.prova button { text-decoration:underline; text-underline-offset:4px; }
+[data-vista="spettacolo"] .stato, [data-vista="spettacolo"] .prova,
+[data-vista="spento"] .stato, [data-vista="spento"] .prova { display:none; }
+
+/* Conto alla rovescia: si deve leggere dall'altra parte della stanza */
+.vista--conto { background:var(--ivory); }
+.vista--conto .label { font-size:clamp(12px, 1.2vw, 23px); color:var(--ink-2); }
+.conto { display:grid; grid-template-columns:repeat(4, auto); column-gap:clamp(24px, 5.6vw, 110px); margin-top:clamp(28px, 6vh, 72px); }
+.conto__n { display:flex; justify-content:center; font-family:var(--font-d); font-weight:300; font-size:min(16vw, 40vh); line-height:1; letter-spacing:-.02em; }
+.conto__n b { font-weight:inherit; width:.55em; text-align:center; }  /* larghezza fissa: le cifre non ballano */
+.conto__u { display:block; margin-top:clamp(10px, 2vh, 24px); font-size:clamp(13px, 1.3vw, 25px); color:var(--ink-2); }
+.conto div:last-child .conto__n { color:var(--brass); }
+@media (max-aspect-ratio:1/1) {
+  .conto { grid-template-columns:repeat(2, auto); row-gap:36px; column-gap:32px; }
+  .conto__n { font-size:min(34vw, 22vh); }
+}
+
+/* Spettacolo */
+.scena { position:fixed; inset:0; z-index:1; background:#000; visibility:hidden; }
+[data-vista="spettacolo"] .scena { visibility:visible; }
+.scena video { position:absolute; inset:0; z-index:1; width:100%; height:100%; object-fit:contain; background:#000; }
+.scena video.is-on { z-index:2; }
+[data-vista="spettacolo"], [data-vista="spento"] { background:#000; }
+[data-vista="conto"] *, [data-vista="spettacolo"] *, [data-vista="spento"] { cursor:none; }
+[data-vista="conto"] .prova button { cursor:pointer; }
+</style>
+</head>
+<body data-vista="attesa">
+
+<main>
+  <section class="vista vista--inizio" aria-labelledby="titolo">
+    <img src="images/logo-fonte-full.png" alt="FONTE — Digital Property Experience" class="vista__logo" width="258" height="84">
+    <h1 class="display" id="titolo">Capodanno <em>2027</em></h1>
+    <p class="lead" id="intro">Tocca il pulsante e lascia aperta questa pagina: a mezzanotte lo spettacolo parte da solo.</p>
+    <button class="btn btn--light btn--solid" id="attiva">Attiva audio e schermo intero</button>
+    <p class="avviso" id="avviso" role="alert" hidden></p>
+  </section>
+
+  <section class="vista vista--conto" aria-label="Conto alla rovescia">
+    <span class="label">Al 2027 mancano</span>
+    <div class="conto" role="timer">
+      <div><span class="conto__n" id="giorni"></span><span class="conto__u">giorni</span></div>
+      <div><span class="conto__n" id="ore"></span><span class="conto__u">ore</span></div>
+      <div><span class="conto__n" id="minuti"></span><span class="conto__u">minuti</span></div>
+      <div><span class="conto__n" id="secondi"></span><span class="conto__u">secondi</span></div>
+    </div>
+    <p class="avviso" id="avviso-schermo" hidden></p>
+  </section>
+
+  <section class="vista vista--dopo" aria-labelledby="auguri">
+    <img src="images/logo-fonte-full.png" alt="FONTE — Digital Property Experience" class="vista__logo" width="258" height="84">
+    <h2 class="display" id="auguri">Buon <em>2027</em></h2>
+    <p class="lead">La mezzanotte è passata, lo spettacolo no.</p>
+    <button class="btn btn--light btn--solid" id="rivedi">Rivedi lo spettacolo</button>
+    <p class="avviso" id="avviso-dopo" role="alert" hidden></p>
+  </section>
+
+  <div class="scena" aria-hidden="true">
+    <video id="video-a" preload="auto" playsinline disablepictureinpicture disableremoteplayback></video>
+    <video id="video-b" preload="auto" playsinline disablepictureinpicture disableremoteplayback></video>
+  </div>
+
+  <p class="stato" id="stato" hidden></p>
+  <p class="prova" id="prova" hidden>Prova · <button id="ricomincia">Ricomincia</button></p>
+</main>
+
+<script src="assets/capodanno.js"></script>
+</body>
+</html>
