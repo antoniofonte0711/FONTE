@@ -1,13 +1,13 @@
 // Capodanno 2027: biglietto da 4,99 € per vedere lo spettacolo, con dedica.
 // Serve il secret STRIPE_KEY (lo inserisce Antonio da Supabase, mai nel repo).
+// I video stanno nell'archivio privato `capodanno`.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const PAGINA = 'https://antoniofonte0711.github.io/FONTE/capodanno/';
 const ORIGINE = 'https://antoniofonte0711.github.io';
 const PREZZO = 499;                                   // centesimi di euro
 const FINO_A = Date.UTC(2027, 0, 2, 11);              // i collegamenti ai video valgono fino al 2/1
-const FILE = ['spettacolo.mp4', 'finale.mp4'];
-const SORGENTE = 'https://raw.githubusercontent.com/antoniofonte0711/FONTE/claude/project-thread-nps3yh/import-capodanno/';
+const FILE = ['spettacolo-2.mp4', 'finale.mp4'];
 
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 const cors = { 'Access-Control-Allow-Origin': ORIGINE, 'Access-Control-Allow-Headers': 'content-type', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
@@ -44,22 +44,12 @@ Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
   if (req.method !== 'POST' && req.method !== 'GET') return risposta({ errore: 'metodo' }, 405);
   try {
-    // Aperta dal browser: copia i video se mancano e dice se la chiave di Stripe e' stata inserita
-    const q = req.method === 'GET' ? { azione: 'prepara' } : await req.json();
+    const q = req.method === 'GET' ? { azione: 'stato' } : await req.json();
 
-    // Copia una volta sola i video nell'archivio privato. Non accetta nulla da fuori: origine e nomi sono fissi.
-    if (q.azione === 'prepara') {
+    // Aperta dal browser: dice se i video ci sono e se la chiave di Stripe e' stata inserita
+    if (q.azione === 'stato') {
       const { data: presenti } = await db.storage.from('capodanno').list();
-      const fatti: string[] = [];
-      for (const nome of FILE) {
-        if (presenti?.some(f => f.name === nome)) continue;
-        const r = await fetch(SORGENTE + nome);
-        if (!r.ok) throw new Error('sorgente ' + r.status);
-        const { error } = await db.storage.from('capodanno').upload(nome, await r.arrayBuffer(), { contentType: 'video/mp4' });
-        if (error) throw error;
-        fatti.push(nome);
-      }
-      return risposta({ copiati: fatti, presenti: presenti?.map(f => f.name), stripe: Boolean(Deno.env.get('STRIPE_KEY')) });
+      return risposta({ presenti: presenti?.map(f => f.name), stripe: Boolean(Deno.env.get('STRIPE_KEY')) });
     }
 
     if (q.azione === 'compra') {
