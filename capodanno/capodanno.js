@@ -1,11 +1,14 @@
-// FONTE DPE — Capodanno 2027: conto alla rovescia sull'ora vera e spettacolo automatico
+// Capodanno 2027: conto alla rovescia sull'ora vera e spettacolo automatico
 (function () {
   const MEZZANOTTE = Date.UTC(2026, 11, 31, 23, 0, 0);  // 00:00 italiane dell'1/1/2027
   const INIZIO = MEZZANOTTE - 10000;                    // il video parte dieci secondi prima
   const TARDI = MEZZANOTTE + 3600e3;                    // chi apre dopo le 01:00 trova gli auguri
   const FINE = MEZZANOTTE + 12 * 3600e3;                // a mezzogiorno si spegne tutto
-  const PRINCIPALE = { url: 'video/capodanno/capodanno-2027.mp4', durata: 120 };
-  const FINALE = { url: 'video/capodanno/capodanno-2027-finale.mp4', durata: 22 };
+  // Per ora c'e' solo la prova dei primi 30 secondi: alla fine resta sull'ultimo fotogramma.
+  // Quando ci sara' il finale da ripetere: FINALE = { url: '...', durata: secondi }
+  const PRINCIPALE = { url: 'prova-30s.mp4', durata: 30 };
+  const FINALE = null;
+  const CLIP = [PRINCIPALE, FINALE].filter(Boolean);
   const ANTICIPO = 0.07;    // secondi che un video pronto impiega a partire dopo play()
   const SCARTO_MAX = 0.3;
 
@@ -58,7 +61,7 @@
     const limite = setTimeout(() => stop.abort(), 4000);
     try {
       const da = performance.now();
-      const r = await fetch('robots.txt?ora=' + Date.now() + Math.random(), { method: 'HEAD', cache: 'no-store', signal: stop.signal });
+      const r = await fetch('capodanno.js?ora=' + Date.now() + Math.random(), { method: 'HEAD', cache: 'no-store', signal: stop.signal });
       const a = performance.now();
       const data = Date.parse(r.headers.get('Date'));
       if (!data) throw new Error('Date assente');
@@ -115,10 +118,10 @@
     const tutti = [...byte.values()];
     const totale = tutti.reduce((s, b) => s + b.totale, 0);
     const fatti = tutti.reduce((s, b) => s + b.fatti, 0);
-    const noto = tutti.length === 2 && tutti.every(b => b.totale);
-    const pronto = PRINCIPALE.blob && FINALE.blob;
+    const noto = tutti.length === CLIP.length && tutti.every(b => b.totale);
+    const pronto = CLIP.every(c => c.blob);
     $('stato').hidden = false;
-    $('stato').textContent = pronto ? 'Pronto' : 'Carico lo spettacolo' + (noto ? ' ' + Math.min(99, Math.floor(fatti / totale * 100)) + '%' : '');
+    $('stato').textContent = pronto ? 'Pronto' : 'Carico' + (noto ? ' ' + Math.min(99, Math.floor(fatti / totale * 100)) + '%' : '');
   }
   async function scarica(clip) {
     // Pagina aperta con un doppio clic dal computer: i video sono gia' sul disco
@@ -143,7 +146,7 @@
     }
   }
   function carica() {
-    if (!caricamento) { mostraCarico(); caricamento = Promise.all([scarica(PRINCIPALE), scarica(FINALE)]); }
+    if (!caricamento) { mostraCarico(); caricamento = Promise.all(CLIP.map(scarica)); }
     return caricamento;
   }
 
@@ -152,8 +155,8 @@
   let blocco = null, attivo = false, spento = false;
   async function tieniAcceso() {
     if (!attivo || spento || document.visibilityState !== 'visible' || (blocco && !blocco.released)) return;
-    try { blocco = await navigator.wakeLock.request('screen'); avviso('avviso-schermo', ''); }
-    catch (e) { avviso('avviso-schermo', 'Questo dispositivo potrebbe spegnere lo schermo da solo: disattiva il risparmio energetico.'); }
+    try { blocco = await navigator.wakeLock.request('screen'); }
+    catch (e) { avviso('avviso', 'Questo dispositivo potrebbe spegnere lo schermo da solo: disattiva il risparmio energetico.'); }
   }
   function schermoIntero() {
     const el = document.documentElement;
@@ -189,9 +192,15 @@
     if (conClic) schermoIntero();
     try { await audio; }
     catch (e) { return false; }
-    attivo = true;
+    accendi(true);
     tieniAcceso();
     return true;
+  }
+
+  function accendi(si) {
+    attivo = si;
+    $('attiva').hidden = si;
+    document.body.classList.toggle('attivo', si);
   }
 
   /* ---------- Riproduzione ---------- */
@@ -204,8 +213,8 @@
   let correzione = { ultima: 0, ogni: 2500, anticipo: 0.1 };
 
   const tempo = () => (replica === null ? adesso() - INIZIO : performance.now() - replica) / 1000;
-  const punto = t => t < PRINCIPALE.durata
-    ? { clip: PRINCIPALE, pos: t }
+  const punto = t => t < PRINCIPALE.durata || !FINALE
+    ? { clip: PRINCIPALE, pos: Math.min(t, PRINCIPALE.durata - 0.1) }
     : { clip: FINALE, pos: (t - PRINCIPALE.durata) % FINALE.durata };
 
   function prepara(v, clip, pos) {
@@ -226,9 +235,9 @@
   }
   function audioBloccato() {
     video.forEach(v => v.pause());
-    attivo = inRiproduzione = false; partenza = null; passaggio = false;
+    accendi(false); inRiproduzione = false; partenza = null; passaggio = false;
     avviso('avviso', 'Il browser ha bloccato l\'audio e lo spettacolo non parte muto. Tocca il pulsante per farlo partire dal punto giusto.');
-    vista('inizio');
+    vista('conto');
   }
 
   function preparaPartenza(t) {
@@ -253,7 +262,7 @@
     if (Math.abs(d) <= SCARTO_MAX) return;
     const ora = performance.now();
     if (ora - correzione.ultima < correzione.ogni) return;
-    if (t >= PRINCIPALE.durata - 0.5) { if (d > 1) riparti(); return; }
+    if (t >= PRINCIPALE.durata - 0.5) { if (d > 1 && FINALE) riparti(); return; }
     // Se la correzione precedente non e' bastata si tiene conto di quanto e' lento il dispositivo,
     // e si dirada: meglio un piccolo scarto che un video a scatti
     if (correzione.ultima && ora - correzione.ultima < correzione.ogni * 2) {
@@ -272,7 +281,7 @@
   // Si alternano cosi' anche nelle ripetizioni, senza il vuoto che lascia l'attributo loop.
   function alterna() {
     const v = video[su], altro = video[1 - su];
-    if (v.loop || !v.duration) return;
+    if (!FINALE || v.loop || !v.duration) return;
     if (v.clip === null) return;
     const resta = v.ended ? 0 : v.duration - v.currentTime;
     if (!passaggio) {
@@ -320,7 +329,7 @@
   }
 
   function spegni() {
-    spento = true; attivo = false; inRiproduzione = false;
+    spento = true; accendi(false); inRiproduzione = false;
     video.forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); v.clip = null; });
     if (blocco) blocco.release().catch(() => {});
     vista('spento');
@@ -341,6 +350,7 @@
     scrivi('ore', Math.floor(s / 3600) % 24);
     scrivi('minuti', Math.floor(s / 60) % 60);
     scrivi('secondi', s % 60);
+    document.body.classList.toggle('ultimo', s < 60);   // ultimo minuto: solo i secondi, in oro
   }
 
   let deciso = false;
@@ -348,13 +358,14 @@
     if (!deciso || spento) return;
     const ora = adesso(), t = tempo();
     if (!attivo) {
-      if (document.body.dataset.vista === 'inizio' && ora >= TARDI) vista('dopo');
-      else if (document.body.dataset.vista === 'inizio' && ora >= INIZIO) $('intro').textContent = 'Lo spettacolo è già iniziato: tocca il pulsante per entrare nel punto giusto.';
+      if (ora >= TARDI) { vista('dopo'); return; }
+      conto(ora); vista('conto');
+      if (ora >= INIZIO && $('avviso').hidden) avviso('avviso', 'Lo spettacolo è già iniziato: tocca il pulsante per entrare nel punto giusto.');
       return;
     }
     if (replica === null && ora >= FINE) { spegni(); return; }
     if (replica !== null) vista('spettacolo');
-    else if (t < 0) { conto(ora); vista('conto'); }
+    else if (t < 0 && !inRiproduzione) { conto(ora); vista('conto'); }
     spettacolo(t);
   }
   (function giro() { passo(); requestAnimationFrame(giro); })();
@@ -385,7 +396,7 @@
     await pronti;
     $('rivedi').disabled = false;
     replica = performance.now() + 1000;
-    attivo = true;
+    accendi(true);
     tieniAcceso();
   });
 
@@ -402,7 +413,7 @@
     const ora = adesso();
     deciso = true;
     if (ora >= TARDI) { vista('dopo'); return; }
-    vista('inizio');
+    vista('conto');
     carica();
     // Ricaricata a spettacolo in corso: se il browser lo consente riparte da sola, altrimenti resta il pulsante
     if (ora >= INIZIO && await attiva(false)) { avviaProva(); passo(); }

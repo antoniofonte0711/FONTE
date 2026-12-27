@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027</title>
+<!-- Non indicizzata finché Antonio non dice il contrario -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='9' ry='12' fill='none' stroke='%23c28a1c' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preload" href="font/InterDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family:'Inter Display'; font-weight:700; src:url(font/InterDisplay-Bold.woff2) format('woff2'); font-display:block; }
+@font-face { font-family:'Inter Display'; font-weight:500; src:url(font/InterDisplay-Medium.woff2) format('woff2'); font-display:swap; }
+:root { --blu:#0b2f9e; --blu-2:#5a6fae; --oro:#b27a12; --oro-chiaro:#e0ae45; }
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; overflow:hidden; }
+body { background:#fff; color:var(--blu); font-family:'Inter Display', system-ui, sans-serif; font-weight:500; -webkit-font-smoothing:antialiased; }
+[hidden] { display:none !important; }
+
+.vista { position:fixed; inset:0; z-index:3; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:32px 5vw; }
+[data-vista="conto"] .vista--conto, [data-vista="dopo"] .vista--dopo { display:flex; }
+
+/* Conto alla rovescia */
+.conto { display:grid; grid-template-columns:repeat(4, auto); column-gap:5vw; }
+.n { display:flex; justify-content:center; font-weight:700; font-size:min(14.4vw, 46vh); line-height:.86; letter-spacing:-.02em; }
+.n b { font-weight:inherit; width:.64em; text-align:center; }   /* larghezza fissa: le cifre non ballano */
+.u { display:block; margin-top:2.4vh; font-size:clamp(14px, 1.5vw, 30px); color:var(--blu-2); }
+
+/* Ultimo minuto: restano solo i secondi, in oro, grandi come il 10 con cui si apre il video */
+.ultimo .conto { display:block; }
+.ultimo .n b { width:auto; }
+.ultimo .conto > div:not(:last-child), .ultimo .u { display:none; }
+.ultimo .n {
+  font-size:min(82vh, 74vw);
+  color:var(--oro); background:linear-gradient(105deg, #8f5c0a 8%, #d9a53a 38%, #a86f10 58%, #e6bb5c 88%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+
+.titolo { font-weight:700; font-size:min(15vw, 34vh); line-height:1; letter-spacing:-.035em; }
+.titolo em { font-style:normal; color:var(--oro); }
+
+.btn {
+  font:inherit; font-size:clamp(16px, 1.3vw, 25px); color:#fff; background:var(--blu); border:0; border-radius:999px;
+  padding:1.05em 2em; cursor:pointer; transition:background .3s;
+}
+.btn:hover { background:#0a2478; }
+.btn:disabled { background:var(--blu-2); }
+:focus-visible { outline:3px solid var(--oro-chiaro); outline-offset:4px; }
+.vista--dopo .btn { margin-top:7vh; }
+
+.sotto { position:fixed; z-index:4; left:5vw; right:5vw; bottom:max(5vh, env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; gap:18px; text-align:center; }
+.avviso { max-width:36em; font-size:clamp(15px, 1.2vw, 23px); line-height:1.45; }
+.stato, .prova { position:fixed; z-index:4; top:max(24px, env(safe-area-inset-top)); font-size:clamp(12px, .95vw, 18px); color:var(--blu-2); font-variant-numeric:tabular-nums; }
+.stato { right:3vw; } .prova { left:3vw; }
+.prova button { font:inherit; color:inherit; background:none; border:0; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+[data-vista="spettacolo"] .stato, [data-vista="spettacolo"] .prova, [data-vista="spettacolo"] .sotto,
+[data-vista="spento"] .stato, [data-vista="spento"] .prova, [data-vista="spento"] .sotto,
+[data-vista="dopo"] .sotto, .attivo.ultimo .stato { display:none; }
+
+@media (max-aspect-ratio:1/1) {
+  .conto { grid-template-columns:repeat(2, auto); gap:7vh 6vw; margin-bottom:9vh; }
+  .n { font-size:min(31vw, 23vh); }
+  .ultimo .n { font-size:66vw; }
+}
+
+/* Spettacolo */
+.scena { position:fixed; inset:0; z-index:1; visibility:hidden; background:#fff; }
+[data-vista="spettacolo"] .scena { visibility:visible; }
+.scena video { position:absolute; inset:0; z-index:1; width:100%; height:100%; object-fit:contain; background:#fff; }
+.scena video.is-on { z-index:2; }
+[data-vista="spento"] { background:#000; }
+.attivo, .attivo * { cursor:none; }
+.attivo .prova button { cursor:pointer; }
+</style>
+</head>
+<body data-vista="attesa">
+
+<main>
+  <section class="vista vista--conto" aria-label="Conto alla rovescia">
+    <div class="conto" role="timer">
+      <div><span class="n" id="giorni"></span><span class="u">giorni</span></div>
+      <div><span class="n" id="ore"></span><span class="u">ore</span></div>
+      <div><span class="n" id="minuti"></span><span class="u">minuti</span></div>
+      <div><span class="n" id="secondi"></span><span class="u">secondi</span></div>
+    </div>
+  </section>
+  <div class="sotto">
+    <p class="avviso" id="avviso" role="alert" hidden></p>
+    <button class="btn" id="attiva">Attiva audio e schermo intero</button>
+  </div>
+
+  <section class="vista vista--dopo">
+    <h1 class="titolo">Buon <em>2027</em></h1>
+    <button class="btn" id="rivedi">Rivedi lo spettacolo</button>
+    <p class="avviso" id="avviso-dopo" role="alert" hidden></p>
+  </section>
+
+  <div class="scena" aria-hidden="true">
+    <video id="video-a" preload="auto" playsinline disablepictureinpicture disableremoteplayback></video>
+    <video id="video-b" preload="auto" playsinline disablepictureinpicture disableremoteplayback></video>
+  </div>
+
+  <p class="stato" id="stato" hidden></p>
+  <p class="prova" id="prova" hidden>Prova · <button id="ricomincia">Ricomincia</button></p>
+</main>
+
+<script src="capodanno.js"></script>
+</body>
+</html>
