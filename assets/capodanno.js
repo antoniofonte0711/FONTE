@@ -119,6 +119,8 @@
     $('stato').textContent = pronto ? 'Pronto' : 'Carico lo spettacolo' + (noto ? ' ' + Math.min(99, Math.floor(fatti / totale * 100)) + '%' : '');
   }
   async function scarica(clip) {
+    // Pagina aperta con un doppio clic dal computer: i video sono gia' sul disco
+    if (location.protocol === 'file:') { clip.blob = clip.url; mostraCarico(); return; }
     for (let tentativo = 0; ; tentativo++) {
       try {
         const r = await fetch(clip.url);
