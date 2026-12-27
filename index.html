@@ -48,6 +48,17 @@
 <link rel="preload" href="images/logo-f.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="assets/style.css">
 <script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-on');sessionStorage.setItem('intro','1')}}catch(e){}</script>
+<style>
+.nye{display:flex;align-items:center;gap:18px;margin:0 0 28px;padding:14px 18px 14px 20px;border:1px solid rgba(255,44,16,.55);border-radius:16px;color:#f6d3a8;background:#0a0101 radial-gradient(rgba(255,40,20,.22) 1.3px,transparent 1.8px) 0 0/9px 9px;text-decoration:none;box-shadow:0 14px 40px rgba(0,0,0,.35);transition:border-color .25s,transform .25s}
+.nye:hover,.nye:focus-visible{border-color:#ff2c10;transform:translateY(-2px)}
+.nye__segno{width:34px;height:31px;flex:none;color:#ff2c10}
+.nye__testo{display:flex;flex-direction:column;gap:2px;margin-right:auto;line-height:1.35;font-size:14px}
+.nye__testo b{font-weight:500;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#ff4a30}
+.nye__tempo{font-size:22px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#ff5a3c;white-space:nowrap}
+.nye__vai{flex:none;padding:10px 20px;border-radius:999px;background:#f6d3a8;color:#0a0101;font-weight:500;font-size:14px;white-space:nowrap}
+@media (max-width:760px){.nye{flex-wrap:wrap;gap:10px 14px;padding:14px}.nye__testo{flex:1}.nye__tempo{order:3;font-size:20px;margin-right:auto}.nye__vai{order:4;padding:8px 18px}.nye::after{content:"";order:2;width:100%}}
+@media (prefers-reduced-motion:reduce){.nye{transition:none}}
+</style>
 </head>
 <body class="dark-top">
 
@@ -99,6 +110,13 @@
       <img src="https://images.unsplash.com/photo-1773226577998-e6e3ded8f3e2?w=2200&q=80" alt="Lo skyline di Milano al tramonto, con il Duomo in controluce" width="2200" height="1467" fetchpriority="high">
     </div>
     <div class="wrap">
+      <!-- BANNER CAPODANNO: si toglie da solo a mezzogiorno dell'1/1/2027 -->
+      <a class="nye" id="nye" href="capodanno/">
+        <svg class="nye__segno" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 2 22.5 20h-21Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 8v6M12 16.4v1.4" stroke="currentColor" stroke-width="2.4"/></svg>
+        <span class="nye__testo"><b>Capodanno 2027</b><span>Il conto alla rovescia con il tuo nome</span></span>
+        <span class="nye__tempo" id="nye-tempo" aria-hidden="true"></span>
+        <span class="nye__vai">Entra <span aria-hidden="true">&rarr;</span></span>
+      </a>
       <div class="hero__top">
         <span class="label">FONTE DPE — Digital · Property · Experience — Milano</span>
       </div>
@@ -283,6 +301,21 @@
     </div>
   </section>
 
+<script>
+(function(){
+  var el=document.getElementById('nye'),t=document.getElementById('nye-tempo');
+  if(!el)return;
+  var mezzanotte=Date.UTC(2026,11,31,23),fine=Date.UTC(2027,0,1,11);
+  function due(n){return (n<10?'0':'')+n}
+  function passo(){
+    var ora=Date.now();
+    if(ora>=fine){el.remove();clearInterval(giro);return}
+    var s=Math.max(0,Math.ceil((mezzanotte-ora)/1000)),g=Math.floor(s/86400);
+    t.textContent=s?(g?g+'g ':'')+due(Math.floor(s/3600)%24)+':'+due(Math.floor(s/60)%60)+':'+due(s%60):'Buon 2027';
+  }
+  var giro=setInterval(passo,1000);passo();
+})();
+</script>
 </main>
 
 <footer class="footer">
