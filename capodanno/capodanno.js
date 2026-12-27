@@ -421,17 +421,18 @@
   async function riconosci() {
     const q = new URLSearchParams(location.search);
     const pagato = q.get('pagato');
-    let codice = null;
-    try { codice = localStorage.getItem(MEMORIA); } catch (e) {}
+    const regalo = q.get('regalo');                     // link per gli amici: entra col codice, senza pagare
+    let codice = regalo;
+    try { codice = codice || localStorage.getItem(MEMORIA); } catch (e) {}
     if (!pagato && !codice) { senzaBiglietto(); return; }
     for (let tentativo = 0; ; tentativo++) {
       try {
         await entra(pagato ? { pagato } : { codice });
-        if (pagato) { q.delete('pagato'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '')); }
+        if (pagato || regalo) { q.delete('pagato'); q.delete('regalo'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '')); }
         return;
       } catch (e) {
         // Codice sbagliato o pagamento non riuscito: si torna alla cassa. Rete o servizio giu': si insiste
-        if (e.stato && e.stato < 500) { if (!pagato) ricorda(null); senzaBiglietto(); avviso('avviso', messaggio(e)); return; }
+        if (e.stato && e.stato < 500) { if (!pagato && !regalo) ricorda(null); senzaBiglietto(); avviso('avviso', messaggio(e)); return; }
         avviso('avviso', 'Sto verificando il biglietto, non chiudere la pagina…');
         await attendi(Math.min(15000, 1000 * 2 ** tentativo));
       }
