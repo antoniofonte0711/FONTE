@@ -191,6 +191,18 @@ body { background:#fff; color:var(--blu); font-family:'Inter Display', system-ui
 .led.bianco[data-vista="conto"] .led-tela { opacity:0; }
 .led[data-vista="conto"]:not(.bianco) :is(.testata, .piede, .conto) { opacity:0; }
 .led[data-vista="conto"] .cornice { display:none; }
+/* Senza biglietto: solo il conto, piccolo e fermo. Lo spettacolo (grafica, video e audio) e' di chi paga. */
+body.senza .led-tela, body.senza .alba, body.senza .cifre3d { display:none !important; }
+body.senza.allarme[data-vista="conto"] { background:#050000; }
+body.senza.allarme[data-vista="conto"] :is(.testata, .piede, .cornice) { display:none; }
+body.senza.allarme[data-vista="conto"] .vista--conto { display:none; }
+body.senza .sotto { top:0; bottom:0; justify-content:center; }
+.vignetta { display:none; }
+body.senza[data-vista="conto"] .vignetta { display:block; position:fixed; z-index:5; top:max(16px, env(safe-area-inset-top)); left:16px; padding:10px 14px 12px; border:1px solid rgba(255,44,16,.55); border-radius:12px; background:#120303; text-align:center; font-variant-numeric:tabular-nums; }
+.vignetta i { display:inline-block; width:7px; height:7px; margin-right:6px; border-radius:50%; background:#ff2a14; }
+body.senza .prova { left:auto; right:3vw; }
+.vignetta b { display:block; font-weight:700; font-size:clamp(18px, 1.5vw, 28px); color:#ff2a14; }
+.vignetta span { display:block; margin-top:2px; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#f6d3a8; opacity:.75; }
 @media (prefers-reduced-motion:reduce) { .triangolo svg, .triangolo i, .allarme .due { animation:none !important; } }
 </style>
 </head>
@@ -253,11 +265,12 @@ body { background:#fff; color:var(--blu); font-family:'Inter Display', system-ui
     <p class="dedica" id="dedica"></p>
   </div>
 
+  <div class="vignetta" aria-hidden="true"><b id="live">--:--:--:--</b><span><i></i>Live</span></div>
   <p class="stato" id="stato" hidden></p>
   <p class="prova" id="prova" hidden>Prova · <button id="ricomincia">Ricomincia</button></p>
 </main>
 
 <script src="led.js"></script>
-<script src="capodanno.js?v=2"></script>
+<script src="capodanno.js?v=5"></script>
 </body>
 </html>

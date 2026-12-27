@@ -468,13 +468,23 @@
     document.body.classList.toggle('tre', si);
   }
   function conto(ora) {
+    // Senza biglietto niente spettacolo: solo il conto, piccolo e fermo, che arriva a zero e li' resta
+    const paga = !document.body.classList.contains('senza');
     const s = Math.max(0, Math.ceil((MEZZANOTTE - ora) / 1000));
     scrivi('giorni', Math.floor(s / 86400));
     scrivi('ore', Math.floor(s / 3600) % 24);
     scrivi('minuti', Math.floor(s / 60) % 60);
     scrivi('secondi', s % 60);
-    document.body.classList.toggle('ultimo', s < 60);   // ultimo minuto: restano solo i secondi
-    document.body.classList.toggle('bianco', s <= 20);  // ultimi 20: bianco, come il video
+    document.body.classList.toggle('ultimo', paga && s < 60);   // ultimo minuto: restano solo i secondi
+    document.body.classList.toggle('bianco', paga && s <= 20);  // ultimi 20: bianco, come il video
+    if (!paga) {
+      // Il riquadro di chi non ha pagato: il conto vero, piccolo, che a zero si ferma
+      document.body.classList.remove('tre');
+      const due = n => String(n).padStart(2, '0');
+      const testo = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].map(due).join(':');
+      if ($('live').textContent !== testo) $('live').textContent = testo;
+      return;
+    }
     tramonto(MEZZANOTTE - ora);
     if (window.pannelloLed) pannelloLed(s);
   }
@@ -484,7 +494,6 @@
     if (!deciso || spento) return;
     const ora = adesso(), t = tempo();
     if (!biglietto) {
-      if (ora >= INIZIO) { vista('dopo'); return; }
       conto(ora); vista('conto');
       return;
     }
@@ -543,15 +552,15 @@
       await Promise.race([sync, tardi, attendi(2500)]);
     }
     // Prima si controlla il biglietto, mentre il conto gia' scorre
-    conto(adesso()); vista(adesso() >= TARDI ? 'dopo' : 'conto');
     senzaBiglietto(); $('cassa').hidden = true;
+    conto(adesso()); vista('conto');
     await riconosci();
     if (biglietto) avviso('avviso', '');
     const ora = adesso();
     deciso = true;
+    if (!biglietto) { conto(ora); vista('conto'); return; }
     if (ora >= TARDI) { vista('dopo'); return; }
     vista('conto');
-    if (!biglietto) return;
     carica();
     // Ricaricata a spettacolo in corso: se il browser lo consente riparte da sola, altrimenti resta il pulsante
     if (ora >= INIZIO && await attiva(false)) { avviaProva(); passo(); }
