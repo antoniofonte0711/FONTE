@@ -30,6 +30,8 @@
   // ?prova=20 finge che manchino 20 secondi a mezzanotte, contati dal clic sul pulsante.
   // Se si ricarica durante la prova, la prova prosegue da dove sarebbe arrivata.
   const parametro = new URLSearchParams(location.search).get('prova');
+  // ?tema=rosso per vedere l'altra versione dell'allarme
+  if (new URLSearchParams(location.search).get('tema') === 'rosso') document.body.classList.replace('nero', 'rosso');
   const PROVA = parametro !== null && parametro !== '' && isFinite(parametro) ? Number(parametro) : null;
   const CHIAVE = 'capodanno-prova';
   let provaDa = null;
@@ -361,14 +363,25 @@
     FINALE.url = b.video.finale;
     document.body.classList.remove('senza');
     $('cassa').hidden = true;
-    $('biglietto').innerHTML = 'Biglietto attivo. Su un altro schermo usa il codice <b></b>';
-    $('biglietto').querySelector('b').textContent = b.codice;
-    $('biglietto').hidden = false;
+    mostraCodice(b.codice, !!dati.pagato);
     if (b.nome) {
       $('dedica').textContent = 'Buon anno, ' + b.nome + '.';
       $('per').textContent = b.nome + ', questo è il tuo anno.';
       $('per').hidden = false;
     }
+  }
+  // Il codice si vede solo appena pagato (per qualche secondo) o quando lo si chiede
+  let nascondi;
+  function mostraCodice(codice, aperto) {
+    const p = $('biglietto');
+    clearTimeout(nascondi);
+    p.textContent = aperto ? 'Biglietto attivo. Su un altro schermo usa il codice ' : 'Biglietto attivo · ';
+    const el = document.createElement(aperto ? 'b' : 'button');
+    el.textContent = aperto ? codice : 'mostra il codice';
+    if (!aperto) { el.type = 'button'; el.className = 'piccolo'; el.addEventListener('click', () => mostraCodice(codice, true)); }
+    p.append(el);
+    p.hidden = false;
+    if (aperto) nascondi = setTimeout(() => mostraCodice(codice, false), 20000);
   }
   function senzaBiglietto() {
     document.body.classList.add('senza');
@@ -428,13 +441,35 @@
     cifre[id] = s;
     $(id).innerHTML = [...s].map(c => '<b>' + c + '</b>').join('');
   }
+  // Dal 20 all'11: numeri 3D (30 immagini al secondo, scelte sull'ora vera) e schermo che diventa bianco
+  let cifre3d = null, ultima = -1;
+  const tela = $('cifre3d').getContext('2d');
+  function tramonto(manca) {
+    if (!cifre3d && manca < 15 * 60e3) cifre3d = Array.from({ length: 300 }, (_, i) => {
+      const im = new Image(); im.src = 'cifre/' + String(i).padStart(3, '0') + '.webp'; return im;
+    });
+    let si = false;
+    if (manca <= 20000) {
+      document.body.style.setProperty('--p', Math.min(1, (20000 - manca) / 9000).toFixed(4));
+      const i = Math.min(299, Math.max(0, Math.floor((20000 - manca) * 0.03)));
+      const im = cifre3d[i];
+      // se un'immagine non e' ancora arrivata resta il numero piatto
+      if (im.complete && im.naturalWidth) {
+        si = true;
+        if (i !== ultima) { ultima = i; tela.clearRect(0, 0, 1280, 720); tela.drawImage(im, 0, 0); }
+      }
+    }
+    document.body.classList.toggle('tre', si);
+  }
   function conto(ora) {
     const s = Math.max(0, Math.ceil((MEZZANOTTE - ora) / 1000));
     scrivi('giorni', Math.floor(s / 86400));
     scrivi('ore', Math.floor(s / 3600) % 24);
     scrivi('minuti', Math.floor(s / 60) % 60);
     scrivi('secondi', s % 60);
-    document.body.classList.toggle('ultimo', s < 60);   // ultimo minuto: solo i secondi, in oro
+    document.body.classList.toggle('ultimo', s < 60);   // ultimo minuto: restano solo i secondi
+    document.body.classList.toggle('bianco', s <= 20);  // ultimi 20: bianco, come il video
+    tramonto(MEZZANOTTE - ora);
   }
 
   let deciso = false;
