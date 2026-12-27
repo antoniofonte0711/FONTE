@@ -185,23 +185,10 @@ body { background:#fff; color:var(--blu); font-family:'Inter Display', system-ui
 }
 .allarme:not(.attivo):not(.senza) .vista--conto { padding-bottom:13vh; }
 .allarme:not(.attivo):not(.senza) .piede { display:none; }
-
-/* ---------- Ordigno 3D: immagini renderizzate, cifre a LED disegnate sull'ora vera. Se non si caricano resta il conto disegnato qui sopra ---------- */
-.ordigno { display:none; }
-.scena3d[data-vista="conto"] { background:#040404 !important; }
-.scena3d[data-vista="conto"] :is(.testata, .piede, .cornice), .scena3d[data-vista="conto"]:not(.bianco) .conto { opacity:0; animation:none; }
-.scena3d[data-vista="conto"] .ordigno { display:block; position:fixed; z-index:1; opacity:0; transition:opacity .7s; }
-.scena3d[data-vista="conto"] .ordigno.su { opacity:1; }
-.scena3d.bianco[data-vista="conto"] .ordigno { opacity:0; }
-.ordigno > * { position:absolute; inset:0; width:100%; height:100%; }
-.ordigno .lampeggio { animation:sirena 1.2s ease-in-out infinite; will-change:opacity; }
-@keyframes sirena { 0%, 100% { opacity:.04; } 40%, 52% { opacity:1; } }
-.ultimo .ordigno .lampeggio { animation-duration:1s; }
-@media (prefers-reduced-motion:reduce) { .ordigno .lampeggio { animation:none; opacity:.6; } }
 @media (prefers-reduced-motion:reduce) { .triangolo svg, .triangolo i, .allarme .due { animation:none !important; } }
 </style>
 </head>
-<body data-vista="attesa" class="allarme nero scena3d">
+<body data-vista="attesa" class="allarme nero">
 
 <main>
   <section class="vista vista--conto" aria-label="Conto alla rovescia">
@@ -243,7 +230,6 @@ body { background:#fff; color:var(--blu); font-family:'Inter Display', system-ui
     </form>
   </div>
 
-  <div class="ordigno" id="ordigno" aria-hidden="true"><img class="base" alt=""><img class="lampeggio" alt=""><canvas></canvas></div>
   <div class="cornice" aria-hidden="true"></div>
   <div class="alba" aria-hidden="true"></div>
   <canvas class="cifre3d" id="cifre3d" width="1280" height="720" aria-hidden="true"></canvas>
