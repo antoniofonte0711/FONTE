@@ -31,7 +31,7 @@
   // Se si ricarica durante la prova, la prova prosegue da dove sarebbe arrivata.
   const parametro = new URLSearchParams(location.search).get('prova');
   // ?tema=rosso per vedere l'altra versione dell'allarme
-  if (new URLSearchParams(location.search).get('tema') === 'rosso') document.body.classList.replace('nero', 'rosso');
+  if (new URLSearchParams(location.search).get('tema') === 'rosso') { document.body.classList.replace('nero', 'rosso'); document.body.classList.remove('scena3d'); }
   const PROVA = parametro !== null && parametro !== '' && isFinite(parametro) ? Number(parametro) : null;
   const CHIAVE = 'capodanno-prova';
   let provaDa = null;
@@ -441,6 +441,45 @@
     cifre[id] = s;
     $(id).innerHTML = [...s].map(c => '<b>' + c + '</b>').join('');
   }
+  // L'ordigno: tre inquadrature (L larga, P in piedi, S solo secondi), misure in unita' della scena 3D
+  const SCENE = /*SCENE*/{"L":{"W":16,"H":9,"alta":8.6,"celle":[[0,0.11479,0.44269,0.08461,0.17417],[1,0.19941,0.44269,0.08461,0.17417],[":",0.28402,0.44269,0.03117,0.17417],[2,0.31519,0.44269,0.08461,0.17417],[3,0.3998,0.44269,0.08461,0.17417],[":",0.48441,0.44269,0.03117,0.17417],[4,0.51559,0.44269,0.08461,0.17417],[5,0.6002,0.44269,0.08461,0.17417],[":",0.68481,0.44269,0.03117,0.17417],[6,0.71598,0.44269,0.08461,0.17417],[7,0.80059,0.44269,0.08461,0.17417]]},"S":{"W":17.2,"H":9.675,"alta":9.6,"celle":[[0,0.34607,0.41651,0.15393,0.32084],[1,0.5,0.41651,0.15393,0.32084]]},"P":{"W":9,"H":14,"alta":13.4,"celle":[[0,0.17145,0.32706,0.15042,0.11197],[1,0.32187,0.32706,0.15042,0.11197],[":",0.47229,0.32706,0.05542,0.11197],[2,0.52771,0.32706,0.15042,0.11197],[3,0.67813,0.32706,0.15042,0.11197],[4,0.17145,0.61768,0.15042,0.11197],[5,0.32187,0.61768,0.15042,0.11197],[":",0.47229,0.61768,0.05542,0.11197],[6,0.52771,0.61768,0.15042,0.11197],[7,0.67813,0.61768,0.15042,0.11197]]},"Lcifra":[-0.5498,-0.4748,2.0995,1.9496],"Scifra":[-0.2811,-0.2398,1.5622,1.4795],"due":[-1.4922,-0.4748,3.9845,1.9496]};
+  const foto = {};
+  const immagine = nome => foto[nome] || (foto[nome] = Object.assign(new Image(), { src: 'ordigno/' + nome + '.webp', onerror: () => document.body.classList.remove('scena3d') }));
+  const pronta = im => im.complete && im.naturalWidth > 0;
+  let scena = '', stesura = '';
+  function ordigno(s) {
+    const palco = $('ordigno');
+    if (!document.body.classList.contains('scena3d') || s <= 20) return;
+    // spazio libero sopra i comandi in basso; vince l'inquadratura con le cifre piu' grandi
+    const largo = innerWidth, sotto = $('attiva').hidden && $('cassa').hidden ? 0 : innerHeight - document.querySelector('.sotto').getBoundingClientRect().top;
+    const alto = innerHeight - sotto;
+    const passo = k => Math.min(largo / SCENE[k].W, alto / SCENE[k].alta);
+    const k = s < 60 ? 'S' : passo('L') >= passo('P') ? 'L' : 'P';
+    const q = SCENE[k], serie = k === 'S' ? 'S' : 'L';
+    if (s < 600) { immagine('S'); immagine('S-sirena'); for (let i = 0; i < 10; i++) immagine('S' + i); }
+    const cifra = [...Array(10)].map((_, i) => immagine(serie + i)), due = immagine('due');
+    if (![immagine(k), immagine(k + '-sirena'), due, ...cifra].every(pronta)) return;
+    if (scena !== k) {
+      scena = k; stesura = '';
+      palco.children[0].src = immagine(k).src; palco.children[1].src = immagine(k + '-sirena').src;
+      palco.children[2].width = immagine(k).naturalWidth; palco.children[2].height = immagine(k).naturalHeight;
+    }
+    const u = passo(k), lw = u * q.W, lh = u * q.H;
+    const posto = [(largo - lw) / 2, (alto - lh) / 2, lw, lh].map(n => n.toFixed(1) + 'px');
+    ['left', 'top', 'width', 'height'].forEach((p, i) => { if (palco.style[p] !== posto[i]) palco.style[p] = posto[i]; });
+    palco.classList.add('su');
+    const n = v => String(v).padStart(2, '0');
+    const testo = k === 'S' ? n(s) : n(Math.floor(s / 86400)) + n(Math.floor(s / 3600) % 24) + n(Math.floor(s / 60) % 60) + n(s % 60);
+    if (testo === stesura) return;
+    stesura = testo;
+    const c = palco.children[2], g = c.getContext('2d');
+    g.clearRect(0, 0, c.width, c.height);
+    for (const [quale, x, y, w, h] of q.celle) {
+      const m = quale === ':' ? SCENE.due : SCENE[serie + 'cifra'];
+      g.drawImage(quale === ':' ? due : cifra[testo[quale]], (x + m[0] * w) * c.width, (y + m[1] * h) * c.height, m[2] * w * c.width, m[3] * h * c.height);
+    }
+  }
+
   // Dal 20 all'11: numeri 3D (30 immagini al secondo, scelte sull'ora vera) e schermo che diventa bianco
   let cifre3d = null, ultima = -1;
   const tela = $('cifre3d').getContext('2d');
@@ -469,6 +508,7 @@
     scrivi('secondi', s % 60);
     document.body.classList.toggle('ultimo', s < 60);   // ultimo minuto: restano solo i secondi
     document.body.classList.toggle('bianco', s <= 20);  // ultimi 20: bianco, come il video
+    ordigno(s);
     tramonto(MEZZANOTTE - ora);
   }
 
