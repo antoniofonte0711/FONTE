@@ -469,6 +469,7 @@
     scrivi('secondi', s % 60);
     document.body.classList.toggle('ultimo', s < 60);   // ultimo minuto: restano solo i secondi
     document.body.classList.toggle('bianco', s <= 20);  // ultimi 20: bianco, come il video
+    if (window.pannelloLed) pannelloLed(s);
     tramonto(MEZZANOTTE - ora);
   }
 
