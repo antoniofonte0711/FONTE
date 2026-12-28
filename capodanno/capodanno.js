@@ -408,7 +408,6 @@
       location.assign(r.url);
     } catch (err) { avvisa(messaggio(err)); $('compra').disabled = false; }
   });
-  $('con-dedica').addEventListener('click', () => { $('con-dedica').hidden = true; $('nome').hidden = false; $('nome').focus(); });
   $('ho-codice').addEventListener('click', () => { $('riga-codice').hidden = false; $('codice').focus(); });
   $('entra').addEventListener('click', async () => {
     avvisa(''); $('entra').disabled = true;

@@ -33,6 +33,21 @@ function nuovoCodice() {
   return [...crypto.getRandomValues(new Uint8Array(8))].map(b => lettere[b % lettere.length]).join('');
 }
 
+// Un biglietto rimborsato (anche in parte) non vale piu'. Serve il permesso "Charges and Refunds: Lettura"
+// sulla chiave; finche' manca, o se Stripe non risponde, il biglietto resta valido.
+async function rimborsato(sessione: string) {
+  if (!sessione.startsWith('cs_')) return false;                  // i regali non passano da Stripe
+  try {
+    const s = await stripe('checkout/sessions/' + sessione);
+    if (!s.payment_intent) return false;
+    const c = await stripe('charges?payment_intent=' + s.payment_intent);
+    return c.data.some((x: { amount_refunded: number }) => x.amount_refunded > 0);
+  } catch (e) {
+    console.error('controllo rimborso', e);
+    return false;
+  }
+}
+
 async function video() {
   const durata = Math.max(3600, Math.floor((FINO_A - Date.now()) / 1000));
   const { data, error } = await db.storage.from('capodanno').createSignedUrls(FILE, durata);
@@ -75,15 +90,16 @@ Deno.serve(async req => {
         if (s.payment_status !== 'paid' || s.amount_total !== PREZZO) return risposta({ errore: 'Pagamento non completato.' }, 402);
         // La prima volta crea il codice; le volte dopo restituisce lo stesso
         await db.from('capodanno_biglietti').upsert({ codice: nuovoCodice(), sessione: s.id, nome: pulisci(s.metadata?.nome), prova: !s.livemode }, { onConflict: 'sessione', ignoreDuplicates: true });
-        ({ data: riga } = await db.from('capodanno_biglietti').select('codice, nome, prova').eq('sessione', s.id).single());
+        ({ data: riga } = await db.from('capodanno_biglietti').select('codice, nome, prova, sessione').eq('sessione', s.id).single());
       } else {
         const codice = String(q.codice ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-        if (codice.length === 8) ({ data: riga } = await db.from('capodanno_biglietti').select('codice, nome, prova').eq('codice', codice).maybeSingle());
+        if (codice.length === 8) ({ data: riga } = await db.from('capodanno_biglietti').select('codice, nome, prova, sessione').eq('codice', codice).maybeSingle());
         // I biglietti fatti con la chiave di prova non valgono piu' quando si passa agli incassi veri
         if (riga?.prova && !Deno.env.get('STRIPE_KEY')?.includes('_test_')) riga = null;
         if (!riga) return risposta({ errore: 'Codice non valido.' }, 404);
       }
       if (!riga) throw new Error('biglietto non creato');
+      if (await rimborsato(riga.sessione)) return risposta({ errore: 'Biglietto rimborsato: non è più valido.' }, 404);
       return risposta({ codice: riga.codice, nome: riga.nome, video: await video() });
     }
 
