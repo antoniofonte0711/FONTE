@@ -393,6 +393,7 @@
     document.body.classList.add('senza');
     $('cassa').hidden = false;
     $('stato').hidden = true;
+    fetch(SERVIZIO).catch(() => {});                     // sveglia il servizio: al tasto risponde prima
   }
   const messaggio = e => (e && e.stato && e.message) || 'Non riesco a collegarmi. Controlla la rete e riprova.';
   function avvisa(testo) { avviso(document.body.dataset.vista === 'dopo' ? 'avviso-dopo' : 'avviso', testo); if (document.body.dataset.vista === 'dopo') avviso('avviso', testo); }
@@ -407,6 +408,7 @@
       location.assign(r.url);
     } catch (err) { avvisa(messaggio(err)); $('compra').disabled = false; }
   });
+  $('con-dedica').addEventListener('click', () => { $('con-dedica').hidden = true; $('nome').hidden = false; $('nome').focus(); });
   $('ho-codice').addEventListener('click', () => { $('riga-codice').hidden = false; $('codice').focus(); });
   $('entra').addEventListener('click', async () => {
     avvisa(''); $('entra').disabled = true;
