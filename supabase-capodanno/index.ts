@@ -1,11 +1,11 @@
-// Capodanno 2027: biglietto da 0,50 € (prova; prezzo pieno 4,99 €) per vedere lo spettacolo, con dedica.
+// Capodanno 2027: biglietto da 4,99 € per vedere lo spettacolo, con dedica.
 // Serve il secret STRIPE_KEY (lo inserisce Antonio da Supabase, mai nel repo).
 // I video stanno nell'archivio privato `capodanno`.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const PAGINA = 'https://antoniofonte0711.github.io/FONTE/capodanno/';
 const ORIGINE = 'https://antoniofonte0711.github.io';
-const PREZZO = 50;                                    // centesimi di euro
+const PREZZO = 499;                                   // centesimi di euro
 const FINO_A = Date.UTC(2027, 0, 2, 11);              // i collegamenti ai video valgono fino al 2/1
 const FILE = ['spettacolo-2.mp4', 'finale.mp4'];
 
