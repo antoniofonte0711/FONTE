@@ -100,7 +100,7 @@ body { background:#fff; color:var(--blu); font-family:'Inter Display', system-ui
 @media (max-aspect-ratio:1/1) { .senza .conto { margin-bottom:0; gap:3vh 6vw; } .senza .n { font-size:min(28vw, 13vh); } .senza .vista--conto { padding-bottom:44vh; } }
 
 /* Dedica sul finale: in alto, dentro il riquadro 16:9 del video */
-.dedica { position:absolute; z-index:3; left:4vw; right:4vw; top:calc((100% - min(100%, 56.25vw)) / 2 + min(56.25vw, 100vh) * .07); text-align:center; font-weight:700; font-size:min(4.6vw, 8vh); line-height:1.1; color:var(--blu); text-shadow:0 0 18px #fff, 0 0 6px #fff; opacity:0; transition:opacity .8s; }
+.dedica { position:absolute; z-index:3; left:4vw; right:4vw; top:calc((100% - min(100%, 56.25vw)) / 2 + min(56.25vw, 100vh) * .07); text-align:center; font-weight:700; font-size:min(4.6vw, 8vh); line-height:1.1; color:#ffe9b8; text-shadow:0 2px 14px rgba(0,0,0,.85), 0 0 5px rgba(0,0,0,.9); opacity:0; transition:opacity .8s; }
 .dedica.on { opacity:1; }
 .vista--dopo .per { margin-top:3vh; font-size:clamp(20px, 3vw, 54px); font-weight:700; }
 
@@ -272,6 +272,6 @@ body.senza .prova { left:auto; right:3vw; }
 </main>
 
 <script src="led.js"></script>
-<script src="capodanno.js?v=7"></script>
+<script src="capodanno.js?v=8"></script>
 </body>
 </html>

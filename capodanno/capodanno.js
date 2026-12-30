@@ -7,7 +7,7 @@
   // Lo spettacolo dura un minuto (zero esatto a 10 s), poi il finale si ripete.
   // I video stanno in un archivio privato: l'indirizzo arriva solo con un biglietto valido
   const PRINCIPALE = { url: '', durata: 60 };
-  const FINALE = { url: '', durata: 15 };
+  const FINALE = { url: '', durata: 16 };
   const SERVIZIO = 'https://vvumumslmpmifqxqapdx.supabase.co/functions/v1/capodanno';
   const CLIP = [PRINCIPALE, FINALE].filter(Boolean);
   const ANTICIPO = 0.07;    // secondi che un video pronto impiega a partire dopo play()
