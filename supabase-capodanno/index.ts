@@ -7,7 +7,7 @@ const PAGINA = 'https://antoniofonte0711.github.io/FONTE/capodanno/';
 const ORIGINE = 'https://antoniofonte0711.github.io';
 const PREZZO = 499;                                   // centesimi di euro
 const FINO_A = Date.UTC(2027, 0, 2, 11);              // i collegamenti ai video valgono fino al 2/1
-const FILE = ['spettacolo-4.mp4', 'finale-4.mp4'];
+const FILE = ['spettacolo-4.mp4', 'finale-5.mp4'];
 
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 const cors = { 'Access-Control-Allow-Origin': ORIGINE, 'Access-Control-Allow-Headers': 'content-type', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
